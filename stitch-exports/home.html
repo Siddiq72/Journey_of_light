@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Game Hub — Journey Of Light</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFFDF7',
+        'deep-emerald-teal': '#0D9488',
+        'warm-gold': '#F59E0B',
+        'primary': '#006A61',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B3FFF3',
+        'on-primary-container': '#00201D',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFEEDE',
+        'on-secondary-container': '#472A00',
+        'surface': '#FFFDF7',
+        'on-surface': '#121E1C',
+        'surface-container-low': '#FEFCF6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F2F1EB',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6D7A77',
+        'outline-variant': '#D8E5E2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg': ['44px', { lineHeight: '76px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg-mobile': ['32px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '800' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Commissioner:wght@400;500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Navigation Bar -->
+    <header class="w-full bg-surface-container/90 border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+
+        <!-- Left: Journey Of Light Logo + Revisit Welcome Button -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="#" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-deep-emerald-teal/30 rounded-full pr-gutter-sm">
+            <!-- Playful Golden Crescent-and-Star Geometric Emblem -->
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-secondary shadow-[0_3px_0_#005049]">
+              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M18.8 5.2C13.2 5.2 8.7 9.7 8.7 15.3C8.7 20.9 13.2 25.4 18.8 25.4C21.1 25.4 23.2 24.6 24.9 23.3C22.4 24.1 19.6 23.4 17.7 21.5C14.8 18.6 14.8 13.8 17.7 10.9C19.6 9 22.4 8.3 24.9 9.1C23.2 7.8 21.1 5.2 18.8 5.2Z" fill="currentColor"></path>
+                <path d="M23.5 11.5L24.4 13.8L26.8 14.6L24.4 15.4L23.5 17.7L22.6 15.4L20.2 14.6L22.6 13.8L23.5 11.5Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Journey Of Light</span>
+          </a>
+
+          <a href="../islamic-welcome/IslamicWelcome.html" class="inline-flex items-center gap-gutter-xs bg-surface-container-high hover:bg-primary-container/50 text-on-surface-variant font-label text-label-sm px-gutter-md py-gutter-sm rounded-full border border-outline-variant transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wb_twilight</span>
+            <span data-design-text-token="label-sm">Welcome</span>
+          </a>
+        </div>
+
+        <!-- Right: Star Counter + Audio Control Pill + Parents Button -->
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md flex-wrap">
+
+          <!-- Chunky Golden-Amber Star Counter Pill -->
+          <div class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-sm rounded-full shadow-[0_4px_0_#CA8100] tabular-nums">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span data-design-text-token="label-sm">0 Stars</span>
+          </div>
+
+          <!-- Interactive Audio Control Pill (Voiceover + Sound Effects) -->
+          <div class="inline-flex items-center bg-surface-container border border-outline-variant rounded-full p-gutter-xs gap-gutter-xs shadow-[0_4px_12px_-4px_rgba(13,148,136,0.12)]" role="group" aria-label="Audio controls">
+            <button id="toggle-voiceover" type="button" aria-pressed="true" aria-label="Toggle Voiceover" title="Voiceover: On" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+              <span id="voiceover-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span>
+              <span class="hidden sm:inline" data-design-text-token="label-sm">Voice</span>
+            </button>
+
+            <button id="toggle-sfx" type="button" aria-pressed="true" aria-label="Toggle Sound Effects" title="Sound Effects: On" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+              <span id="sfx-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">music_note</span>
+              <span class="hidden sm:inline" data-design-text-token="label-sm">SFX</span>
+            </button>
+          </div>
+
+          <!-- Subtle Parents Button with Lock Icon -->
+          <button id="parents-btn" type="button" class="inline-flex items-center gap-gutter-xs bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label text-label-sm px-gutter-md py-gutter-sm rounded-full border border-outline-variant transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm">Parents</span>
+          </button>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- 2. Compact Welcome Banner -->
+      <section aria-label="Welcome banner" class="relative overflow-hidden rounded-xl bg-primary text-on-primary px-gutter-xl py-gutter-lg shadow-[0_12px_32px_-8px_rgba(13,148,136,0.28)] flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <!-- Subtle Islamic Geometric Star Patterns -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <svg class="absolute -right-8 -top-10 w-52 h-52 text-on-primary/10" viewBox="0 0 100 100" fill="none">
+            <rect x="22" y="22" width="56" height="56" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+            <rect x="22" y="22" width="56" height="56" rx="4" stroke="currentColor" stroke-width="1.5" transform="rotate(45 50 50)"></rect>
+            <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2"></circle>
+          </svg>
+          <svg class="hidden md:block absolute left-1/3 -bottom-14 w-36 h-36 text-warm-gold/20" viewBox="0 0 100 100" fill="none">
+            <rect x="24" y="24" width="52" height="52" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+            <rect x="24" y="24" width="52" height="52" rx="4" stroke="currentColor" stroke-width="1.5" transform="rotate(45 50 50)"></rect>
+          </svg>
+        </div>
+
+        <div class="relative z-10 flex flex-col gap-gutter-xs">
+          <span dir="rtl" lang="ar" class="font-arabic text-headline-md text-secondary-container leading-normal">السَّلَامُ عَلَيْكُمْ</span>
+          <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">Assalamu Alaikum! Choose a game to play and learn</h1>
+        </div>
+      </section>
+
+      <!-- 3. Age & Topic Filter Bar -->
+      <nav aria-label="Game filters" class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-filter="all" class="filter-pill inline-flex items-center px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-primary text-on-primary shadow-[0_3px_0_#005049] transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">All Games</span>
+        </button>
+        <button type="button" data-filter="ages-4-6" class="filter-pill inline-flex items-center px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-deep-emerald-teal transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">Ages 4–6</span>
+        </button>
+        <button type="button" data-filter="ages-7-9" class="filter-pill inline-flex items-center px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-deep-emerald-teal transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">Ages 7–9</span>
+        </button>
+        <button type="button" data-filter="ages-10-plus" class="filter-pill inline-flex items-center px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-deep-emerald-teal transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">Ages 10+</span>
+        </button>
+        <button type="button" data-filter="quran-duas" class="filter-pill inline-flex items-center px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-deep-emerald-teal transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">Quran &amp; Duas</span>
+        </button>
+        <button type="button" data-filter="daily-habits" class="filter-pill inline-flex items-center px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-deep-emerald-teal transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">Daily Habits</span>
+        </button>
+        <button type="button" data-filter="prophets-seerah" class="filter-pill inline-flex items-center px-gutter-md py-gutter-sm rounded-full font-label text-label-sm bg-surface-container text-on-surface-variant border border-outline-variant hover:border-deep-emerald-teal transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">Prophets &amp; Seerah</span>
+        </button>
+      </nav>
+
+      <!-- 4. Empty Games Grid State -->
+      <section aria-label="Educational games" class="w-full flex items-center justify-center py-gutter-lg">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-xl bg-surface-container border border-outline-variant border-b-4 border-b-deep-emerald-teal/25 rounded-xl px-gutter-xl py-section shadow-[0_12px_32px_-8px_rgba(13,148,136,0.12)] flex flex-col items-center text-center gap-gutter-lg">
+          <div class="w-full max-w-[260px] overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant/60">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCESp1uMrCiPjpGcF8ZJHfGzOjqixN4rdf3Lt_ey1pZWWU7kZ0V6oiARnREHNOl7FcRxY1AkiljB9S4PUH2ZIiOnoOyX3-pfaE-ZxHSaEDR6TaQJmGkTLwQE7M3hobNdpBcNWIUot0bfX7zpekh6BpG7dqpWdepL9RMh354iD-mnpzzC4G5eMoaw_ovPCz6MqOZIgT14GwpTgn43L9lELWOyj8YBy2RWZyzkTwQ0PKybIunVC8--swtl1R6fx-GymM" alt="Glowing golden Islamic geometric lantern and stars illustration" class="w-full aspect-[4/3] object-cover block">
+          </div>
+
+          <div class="flex flex-col items-center gap-gutter-sm max-w-md">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Your Journey Begins Soon</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">New interactive Islamic games are on the way. Check back soon to start exploring and earning stars!</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Subtle Interactive Status Toast -->
+      <p id="hub-status" role="status" aria-live="polite" class="text-center font-label text-label-sm text-primary min-h-[20px] opacity-0 transition-opacity duration-state-change"></p>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const voiceBtn = document.getElementById('toggle-voiceover');
+      const voiceIcon = document.getElementById('voiceover-icon');
+      const sfxBtn = document.getElementById('toggle-sfx');
+      const sfxIcon = document.getElementById('sfx-icon');
+      const parentsBtn = document.getElementById('parents-btn');
+      const statusEl = document.getElementById('hub-status');
+
+      function showStatus(msg) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.classList.remove('opacity-0');
+        statusEl.classList.add('opacity-100');
+        clearTimeout(showStatus._t);
+        showStatus._t = setTimeout(() => {
+          statusEl.classList.remove('opacity-100');
+          statusEl.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      // Filter pills
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', function () {
+          filterPills.forEach((p) => {
+            p.classList.remove('bg-primary', 'text-on-primary', 'shadow-[0_3px_0_#005049]');
+            p.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          });
+          pill.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+          pill.classList.add('bg-primary', 'text-on-primary', 'shadow-[0_3px_0_#005049]');
+        });
+      });
+
+      // Audio toggles
+      if (voiceBtn && voiceIcon) {
+        voiceBtn.addEventListener('click', function () {
+          const active = voiceBtn.getAttribute('aria-pressed') === 'true';
+          voiceBtn.setAttribute('aria-pressed', String(!active));
+          if (active) {
+            voiceBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+            voiceBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            voiceIcon.textContent = 'voice_over_off';
+            showStatus('Voiceover muted');
+          } else {
+            voiceBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+            voiceBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            voiceIcon.textContent = 'record_voice_over';
+            showStatus('Voiceover enabled');
+          }
+        });
+      }
+
+      if (sfxBtn && sfxIcon) {
+        sfxBtn.addEventListener('click', function () {
+          const active = sfxBtn.getAttribute('aria-pressed') === 'true';
+          sfxBtn.setAttribute('aria-pressed', String(!active));
+          if (active) {
+            sfxBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+            sfxBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            sfxIcon.textContent = 'music_off';
+            showStatus('Sound effects muted');
+          } else {
+            sfxBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+            sfxBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            sfxIcon.textContent = 'music_note';
+            showStatus('Sound effects enabled');
+          }
+        });
+      }
+
+      if (parentsBtn) {
+        parentsBtn.addEventListener('click', () => showStatus('Parents area is protected — ask a grown-up to unlock.'));
+      }
+    })();
+  </script>
+
+
+</body></html>

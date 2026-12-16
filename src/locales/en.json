@@ -1,0 +1,92 @@
+{
+  "brand": {
+    "name": "Journey Of Light"
+  },
+  "welcome": {
+    "pageTitle": "Welcome — Journey Of Light",
+    "centerpieceAria": "Centerpiece illustration of the Holy Kaaba and calligraphy of Allah",
+    "centerpieceAlt": "Ornate Islamic pointed-arch frame showing the Holy Kaaba, golden Arabic calligraphy of Allah, and soft geometric star patterns",
+    "shahadahArabic": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+    "shahadahEnglish": "There is no god worthy of worship except Allah.",
+    "shahadahTamil": "வணக்கத்திற்குரிய இறைவன் அல்லாஹ்வைத் தவிர வேறு யாருமில்லை.",
+    "listenAria": "Listen to Arabic pronunciation",
+    "listenTitle": "Listen to pronunciation",
+    "playingFeedback": "Playing: La ilaha illallah",
+    "getStarted": "Get Started",
+    "startingFeedback": "Bismillah! Starting your learning adventure..."
+  },
+  "header": {
+    "welcomeButton": "Welcome",
+    "starsSingle": "Star",
+    "starsPlural": "Stars",
+    "audioControlsAria": "Audio controls",
+    "voiceLabel": "Voice",
+    "voiceToggleAria": "Toggle Voiceover",
+    "voiceOnTitle": "Voiceover: On",
+    "voiceOffTitle": "Voiceover: Off",
+    "voiceMutedStatus": "Voiceover muted",
+    "voiceEnabledStatus": "Voiceover enabled",
+    "sfxLabel": "SFX",
+    "sfxToggleAria": "Toggle Sound Effects",
+    "sfxOnTitle": "Sound Effects: On",
+    "sfxOffTitle": "Sound Effects: Off",
+    "sfxMutedStatus": "Sound effects muted",
+    "sfxEnabledStatus": "Sound effects enabled",
+    "parentsButton": "Parents"
+  },
+  "home": {
+    "pageTitle": "Home Game Hub — Journey Of Light",
+    "bannerAria": "Welcome banner",
+    "bannerArabic": "السَّلَامُ عَلَيْكُمْ",
+    "bannerHeading": "Assalamu Alaikum! Choose a game to play and learn",
+    "filtersAria": "Game filters",
+    "filters": {
+      "all": "All Games",
+      "ages-4-6": "Ages 4–6",
+      "ages-7-9": "Ages 7–9",
+      "ages-10-plus": "Ages 10+",
+      "quran-duas": "Quran & Duas",
+      "daily-habits": "Daily Habits",
+      "prophets-seerah": "Prophets & Seerah"
+    },
+    "gamesSectionAria": "Educational games",
+    "emptyState": {
+      "imageAlt": "Glowing golden Islamic geometric lantern and stars illustration",
+      "title": "Your Journey Begins Soon",
+      "description": "New interactive Islamic games are on the way. Check back soon to start exploring and earning stars!"
+    },
+    "playButton": "Play Game"
+  },
+  "parentGate": {
+    "title": "Parents Area",
+    "subtitle": "Ask a grown-up to solve this quick math check to continue.",
+    "questionPrefix": "What is",
+    "inputPlaceholder": "Enter answer",
+    "inputAria": "Math answer",
+    "errorIncorrect": "Not quite right — try again!",
+    "unlockButton": "Unlock",
+    "cancelButton": "Cancel",
+    "unlockedTitle": "Grown-Up Controls",
+    "unlockedDescription": "Parent controls are unlocked. Here you can review progress or reset saved stars.",
+    "totalStarsLabel": "Total Stars Earned",
+    "resetStarsButton": "Reset Stars to 0",
+    "starsResetNotice": "Stars have been reset to 0.",
+    "closeButton": "Done"
+  },
+  "gameWrapper": {
+    "backToHome": "Back to Home",
+    "rewardModal": {
+      "title": "Masha'Allah!",
+      "subtitle": "You earned stars on your journey!",
+      "earnedPrefix": "+",
+      "continueButton": "Back to Home",
+      "playAgainButton": "Play Again"
+    }
+  },
+  "gamePlayer": {
+    "pageTitle": "Play — Journey Of Light",
+    "notFoundTitle": "Adventure Coming Soon",
+    "notFoundDescription": "This educational game is still being prepared. Check back soon to play and earn stars!",
+    "returnHome": "Return to Home Hub"
+  }
+}

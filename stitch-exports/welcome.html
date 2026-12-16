@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Islamic Welcome Screen — Noor Kids</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FFFDF7',
+        'deep-emerald-teal': '#0D9488',
+        'warm-gold': '#F59E0B',
+        'primary': '#006A61',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B3FFF3',
+        'on-primary-container': '#00201D',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#FFEEDE',
+        'on-secondary-container': '#472A00',
+        'surface': '#FFFDF7',
+        'on-surface': '#121E1C',
+        'surface-container-low': '#FEFCF6',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#F2F1EB',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6D7A77',
+        'outline-variant': '#D8E5E2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'arabic': ['"Amiri"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg': ['44px', { lineHeight: '76px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-lg-mobile': ['32px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '800' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Commissioner:wght@400;500;600&amp;family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-tamil {
+      font-family: "Noto Sans Tamil", "Commissioner", sans-serif;
+    }
+    @keyframes gentle-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+    .is-speaking {
+      animation: gentle-pulse 0.9s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <main class="relative min-h-[1024px] w-full flex flex-col items-center justify-center px-gutter-lg py-gutter-xl overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle ambient Islamic 8-pointed geometric star accents -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute -top-12 -left-12 w-56 h-56 text-deep-emerald-teal/10" viewBox="0 0 100 100" fill="none">
+        <rect x="22" y="22" width="56" height="56" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+        <rect x="22" y="22" width="56" height="56" rx="4" stroke="currentColor" stroke-width="1.5" transform="rotate(45 50 50)"></rect>
+        <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2"></circle>
+      </svg>
+      <svg class="absolute -bottom-16 -right-12 w-64 h-64 text-warm-gold/15" viewBox="0 0 100 100" fill="none">
+        <rect x="20" y="20" width="60" height="60" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+        <rect x="20" y="20" width="60" height="60" rx="4" stroke="currentColor" stroke-width="1.5" transform="rotate(45 50 50)"></rect>
+        <circle cx="50" cy="50" r="16" stroke="currentColor" stroke-width="1.2"></circle>
+      </svg>
+      <svg class="hidden md:block absolute top-1/4 right-12 w-12 h-12 text-warm-gold/30" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4L28.5 19.5L44 24L28.5 28.5L24 44L19.5 28.5L4 24L19.5 19.5L24 4Z" fill="currentColor"></path>
+      </svg>
+      <svg class="hidden md:block absolute bottom-1/4 left-12 w-10 h-10 text-deep-emerald-teal/20" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4L28.5 19.5L44 24L28.5 28.5L24 44L19.5 28.5L4 24L19.5 19.5L24 4Z" fill="currentColor"></path>
+      </svg>
+    </div>
+
+    <!-- Centered Welcome Stack -->
+    <div class="relative z-10 w-full max-w-2xl flex flex-col items-center gap-gutter-lg">
+
+      <!-- Centerpiece Visual: Ornate Islamic Pointed-Arch Frame with Holy Kaaba & Allah Calligraphy -->
+      <section aria-label="Centerpiece illustration of the Holy Kaaba and calligraphy of Allah" class="w-full flex flex-col items-center">
+        <div class="relative w-full max-w-[340px] sm:max-w-[380px] rounded-xl bg-surface-container p-gutter-sm border border-outline-variant shadow-[0_16px_40px_-10px_rgba(13,148,136,0.16)]">
+          <div class="overflow-hidden rounded-lg bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_lnwm4LyF2tK3VvaqwG6pVat30PVWac-7HNchv6Rlbp8PJdbE8tc3MdA8w8t-6qJ_5uzyMqsLprF5QyxnvjIkrP2taey9_scBjCh0dVdKSu9dmd-gY13vvoZZWz945xsAY6O2P8HbGppcaPxIDR_ofiXMxpv79CHDj4H_meX6fWhg9aoYSutEDy1SO7YAfkw7GYudOWDOxCWgy-vxRA7Dap4OFoSCUiADam0Y4X6HLEVuPLfK32qSw8Nkayd-E3cW" alt="Ornate Islamic pointed-arch frame showing the Holy Kaaba, golden Arabic calligraphy of Allah, and soft geometric star patterns" class="w-full aspect-[3/4] object-cover block">
+          </div>
+        </div>
+      </section>
+
+      <!-- Trilingual Text Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-container border border-outline-variant rounded-xl px-gutter-lg py-gutter-xl sm:px-gutter-xl shadow-[0_12px_32px_-8px_rgba(13,148,136,0.12)] flex flex-col items-center text-center gap-gutter-md">
+        <!-- Arabic Calligraphy + Audio Pronunciation Speaker Icon -->
+        <div class="w-full flex items-center justify-center gap-gutter-md flex-wrap">
+          <h1 dir="rtl" lang="ar" data-component-id="typography-arabic" data-component-type="typography" data-component-variant="arabic" data-design-text-token="arabic-lg" class="font-arabic text-arabic-lg-mobile sm:text-arabic-lg text-primary leading-relaxed">لَا إِلٰهَ إِلَّا اللّٰهُ</h1>
+
+          <!-- Subtle Audio Pronunciation Speaker Icon -->
+          <button id="audio-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Listen to Arabic pronunciation" title="Listen to pronunciation" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-container/60 text-primary hover:bg-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-deep-emerald-teal/30 cursor-pointer shrink-0">
+            <span id="audio-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">volume_up</span>
+          </button>
+        </div>
+
+        <!-- Subtle Emerald-Teal Divider -->
+        <div class="w-20 h-1 rounded-full bg-deep-emerald-teal/25" aria-hidden="true"></div>
+
+        <!-- English & Tamil Translations -->
+        <div class="flex flex-col items-center gap-gutter-sm max-w-prose">
+          <p lang="en" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">There is no god worthy of worship except Allah.</p>
+
+          <p lang="ta" data-design-text-token="body-md" class="font-tamil text-body-md text-on-surface-variant text-pretty leading-relaxed">வணக்கத்திற்குரிய இறைவன் அல்லாஹ்வைத் தவிர வேறு யாருமில்லை.</p>
+        </div>
+      </article>
+
+      <!-- Bottom CTA: Large Chunky Golden-Amber Tactile Button -->
+      <div class="pt-gutter-xs flex flex-col items-center gap-gutter-sm">
+        <button id="get-started-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-section py-gutter-md rounded-full shadow-[0_6px_0_#CA8100,0_14px_28px_-4px_rgba(245,158,11,0.38)] hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_#CA8100] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-deep-emerald-teal/30 cursor-pointer">
+          <span data-design-text-token="label-lg">Get Started</span>
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <p id="status-feedback" role="status" aria-live="polite" class="font-label text-label-sm text-primary min-h-[20px] opacity-0 transition-opacity duration-state-change"></p>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const audioBtn = document.getElementById('audio-btn');
+      const audioIcon = document.getElementById('audio-icon');
+      const getStartedBtn = document.getElementById('get-started-btn');
+      const statusFeedback = document.getElementById('status-feedback');
+
+      function showFeedback(message) {
+        if (!statusFeedback) return;
+        statusFeedback.textContent = message;
+        statusFeedback.classList.remove('opacity-0');
+        statusFeedback.classList.add('opacity-100');
+        clearTimeout(showFeedback._timer);
+        showFeedback._timer = setTimeout(() => {
+          statusFeedback.classList.remove('opacity-100');
+          statusFeedback.classList.add('opacity-0');
+        }, 2800);
+      }
+
+      if (audioBtn) {
+        audioBtn.addEventListener('click', function () {
+          audioBtn.classList.add('is-speaking');
+          if (audioIcon) audioIcon.textContent = 'graphic_eq';
+
+          let spoke = false;
+          try {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+              const utterance = new SpeechSynthesisUtterance('لَا إِلٰهَ إِلَّا اللّٰهُ');
+              utterance.lang = 'ar-SA';
+              utterance.rate = 0.85;
+              utterance.onend = function () {
+                audioBtn.classList.remove('is-speaking');
+                if (audioIcon) audioIcon.textContent = 'volume_up';
+              };
+              utterance.onerror = function () {
+                audioBtn.classList.remove('is-speaking');
+                if (audioIcon) audioIcon.textContent = 'volume_up';
+              };
+              window.speechSynthesis.speak(utterance);
+              spoke = true;
+            }
+          } catch (e) {
+            spoke = false;
+          }
+
+          showFeedback('Playing: La ilaha illallah');
+          if (!spoke) {
+            setTimeout(() => {
+              audioBtn.classList.remove('is-speaking');
+              if (audioIcon) audioIcon.textContent = 'volume_up';
+            }, 1400);
+          }
+        });
+      }
+
+      if (getStartedBtn) {
+        getStartedBtn.addEventListener('click', function () {
+          showFeedback('Bismillah! Starting your learning adventure...');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
