@@ -1,3 +1,4 @@
+import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGame';
 import TamilQuizGame, { TamilQuizThumbnail } from '../games/TamilQuizGame';
 
 /**
@@ -18,5 +19,19 @@ export const gamesRegistry = [
     icon: 'quiz',
     thumbnailComponent: TamilQuizThumbnail,
     component: TamilQuizGame,
+  },
+  {
+    id: 'tamil-spin-wheel-quiz',
+    title: 'இஸ்லாமிய அறிவுப் புதிர் சுழல் சக்கரம்',
+    subtitle: 'Islamic Knowledge Spin Wheel',
+    description:
+      '8 வண்ணப் பிரிவுகளைக் கொண்ட சுழல் சக்கரத்தைச் சுழற்றி கேள்விகளுக்குப் பதிலளித்து இரட்டை போனஸ் நட்சத்திரங்களைப் பெறுங்கள்!',
+    ageGroup: '10+',
+    category: 'Quran & Duas',
+    ageGroups: ['ages-10-plus'],
+    categories: ['quran-duas'],
+    icon: 'casino',
+    thumbnailComponent: SpinWheelThumbnail,
+    component: SpinWheelQuizGame,
   },
 ];
