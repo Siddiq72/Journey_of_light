@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import GameCard from '../components/GameCard';
 import Header from '../components/Header';
+import LanternIllustration from '../components/LanternIllustration';
 import ParentGateModal from '../components/ParentGateModal';
 import { gamesRegistry } from '../data/gamesRegistry';
 import { useAudio } from '../hooks/useAudio';
 import { useTranslation } from '../hooks/useTranslation';
-
-const EMPTY_STATE_IMG_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCESp1uMrCiPjpGcF8ZJHfGzOjqixN4rdf3Lt_ey1pZWWU7kZ0V6oiARnREHNOl7FcRxY1AkiljB9S4PUH2ZIiOnoOyX3-pfaE-ZxHSaEDR6TaQJmGkTLwQE7M3hobNdpBcNWIUot0bfX7zpekh6BpG7dqpWdepL9RMh354iD-mnpzzC4G5eMoaw_ovPCz6MqOZIgT14GwpTgn43L9lELWOyj8YBy2RWZyzkTwQ0PKybIunVC8--swtl1R6fx-GymM';
 
 const FILTER_KEYS = [
   'all',
@@ -158,11 +156,7 @@ export default function HomeHub() {
               className="w-full max-w-xl bg-surface-container border border-outline-variant border-b-4 border-b-deep-emerald-teal/25 rounded-xl px-gutter-xl py-section shadow-[0_12px_32px_-8px_rgba(13,148,136,0.12)] flex flex-col items-center text-center gap-gutter-lg"
             >
               <div className="w-full max-w-[260px] overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant/60">
-                <img
-                  src={EMPTY_STATE_IMG_URL}
-                  alt={t('home.emptyState.imageAlt')}
-                  className="w-full aspect-[4/3] object-cover block"
-                />
+                <LanternIllustration ariaLabel={t('home.emptyState.imageAlt')} />
               </div>
 
               <div className="flex flex-col items-center gap-gutter-sm max-w-md">

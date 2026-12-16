@@ -3,9 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useAudio } from '../hooks/useAudio';
 import { useTranslation } from '../hooks/useTranslation';
 
-const CENTERPIECE_IMG_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrC_lnwm4LyF2tK3VvaqwG6pVat30PVWac-7HNchv6Rlbp8PJdbE8tc3MdA8w8t-6qJ_5uzyMqsLprF5QyxnvjIkrP2taey9_scBjCh0dVdKSu9dmd-gY13vvoZZWz945xsAY6O2P8HbGppcaPxIDR_ofiXMxpv79CHDj4H_meX6fWhg9aoYSutEDy1SO7YAfkw7GYudOWDOxCWgy-vxRA7Dap4OFoSCUiADam0Y4X6HLEVuPLfK32qSw8Nkayd-E3cW';
-
 export default function Welcome() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -93,13 +90,11 @@ export default function Welcome() {
         {/* Centerpiece Visual: Ornate Islamic Pointed-Arch Frame with Holy Kaaba & Allah Calligraphy */}
         <section aria-label={t('welcome.centerpieceAria')} className="w-full flex flex-col items-center">
           <div className="relative w-full max-w-[340px] sm:max-w-[380px] rounded-xl bg-surface-container p-gutter-sm border border-outline-variant shadow-[0_16px_40px_-10px_rgba(13,148,136,0.16)]">
-            <div className="overflow-hidden rounded-lg bg-surface-container-low">
-              <img
-                src={CENTERPIECE_IMG_URL}
-                alt={t('welcome.centerpieceAlt')}
-                className="w-full aspect-[3/4] object-cover block"
-              />
-            </div>
+            <img
+              src="/images/kaaba-img.jpeg"
+              alt="Holy Kaaba and Allah Calligraphy"
+              className="w-full h-full object-contain rounded-xl"
+            />
           </div>
         </section>
 

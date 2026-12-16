@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import en from '../locales/en.json';
 
 const LOCALES = {
@@ -26,17 +27,20 @@ function getNestedValue(obj, path) {
 export function useTranslation(locale = 'en') {
   const dictionary = LOCALES[locale] || LOCALES.en;
 
-  const t = (key, fallback) => {
-    const value = getNestedValue(dictionary, key);
-    if (typeof value === 'string') {
-      return value;
-    }
-    const enValue = getNestedValue(LOCALES.en, key);
-    if (typeof enValue === 'string') {
-      return enValue;
-    }
-    return fallback ?? key;
-  };
+  const t = useCallback(
+    (key, fallback) => {
+      const value = getNestedValue(dictionary, key);
+      if (typeof value === 'string') {
+        return value;
+      }
+      const enValue = getNestedValue(LOCALES.en, key);
+      if (typeof enValue === 'string') {
+        return enValue;
+      }
+      return fallback ?? key;
+    },
+    [dictionary]
+  );
 
   return { t, locale };
 }

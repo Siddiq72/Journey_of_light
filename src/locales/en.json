@@ -2,6 +2,13 @@
   "brand": {
     "name": "Journey Of Light"
   },
+  "splash": {
+    "pageTitle": "Journey Of Light",
+    "bismillahArabic": "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+    "bismillahEnglish": "In the Name of Allah, the Most Gracious, the Most Merciful",
+    "skipIntro": "Skip Intro →",
+    "skipIntroAria": "Skip intro and go to welcome screen"
+  },
   "welcome": {
     "pageTitle": "Welcome — Journey Of Light",
     "centerpieceAria": "Centerpiece illustration of the Holy Kaaba and calligraphy of Allah",
