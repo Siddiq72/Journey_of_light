@@ -1,6 +1,7 @@
 import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGame';
 import TamilMatchingGame, { MatchingGameThumbnail } from '../games/TamilMatchingGame';
 import TamilQuizGame, { TamilQuizThumbnail } from '../games/TamilQuizGame';
+import TamilTrumpCardsGame, { TrumpCardsThumbnail } from '../games/TamilTrumpCardsGame';
 
 /**
  * Modular registry for educational mini-games.
@@ -48,5 +49,19 @@ export const gamesRegistry = [
     icon: 'conversion_path',
     thumbnailComponent: MatchingGameThumbnail,
     component: TamilMatchingGame,
+  },
+  {
+    id: 'tamil-trump-cards',
+    title: 'இஸ்லாமிய டிரம்ப் கார்டு',
+    subtitle: 'Islamic Trump Cards',
+    description:
+      'திருக்குர்ஆன் சூராக்கள், நபிமார்கள் மற்றும் கலீஃபாக்கள் அட்டைகளின் பண்புகளை ஒப்பிட்டு வெல்லுங்கள்!',
+    ageGroup: '7-9',
+    category: 'Quran & Duas',
+    ageGroups: ['ages-7-9'],
+    categories: ['quran-duas', 'prophets-seerah'],
+    icon: 'style',
+    thumbnailComponent: TrumpCardsThumbnail,
+    component: TamilTrumpCardsGame,
   },
 ];
