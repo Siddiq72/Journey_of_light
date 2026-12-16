@@ -50,9 +50,20 @@ export default function HomeHub() {
     if (activeFilter === 'all') {
       return gamesRegistry;
     }
+    const labelMap = {
+      'ages-4-6': '4–6',
+      'ages-7-9': '7–9',
+      'ages-10-plus': '10+',
+      'quran-duas': 'Quran & Duas',
+      'daily-habits': 'Daily Habits',
+      'prophets-seerah': 'Prophets & Seerah',
+    };
+    const mappedLabel = labelMap[activeFilter];
     return gamesRegistry.filter(
       (game) =>
-        game.ageGroups?.includes(activeFilter) || game.categories?.includes(activeFilter)
+        game.ageGroups?.includes(activeFilter) ||
+        game.categories?.includes(activeFilter) ||
+        (mappedLabel && (game.ageGroup === mappedLabel || game.category === mappedLabel))
     );
   }, [activeFilter]);
 

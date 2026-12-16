@@ -3,6 +3,12 @@ import { useTranslation } from '../hooks/useTranslation';
 
 export default function GameCard({ game }) {
   const { t } = useTranslation();
+  const ThumbnailComponent = game.thumbnailComponent;
+  const ageLabel =
+    game.ageGroup ||
+    (Array.isArray(game.ageGroups) && game.ageGroups.length > 0
+      ? t(`home.filters.${game.ageGroups[0]}`, game.ageGroups[0])
+      : null);
 
   return (
     <article
@@ -12,7 +18,11 @@ export default function GameCard({ game }) {
       className="w-full bg-surface-container border border-outline-variant border-b-4 border-b-deep-emerald-teal/25 rounded-xl p-gutter-lg shadow-[0_12px_32px_-8px_rgba(13,148,136,0.12)] flex flex-col justify-between gap-gutter-md transition-transform duration-state-change ease-state-change hover:-translate-y-0.5"
     >
       <div className="flex flex-col gap-gutter-md">
-        {game.thumbnail ? (
+        {ThumbnailComponent ? (
+          <div className="w-full aspect-[4/3] overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant/60">
+            <ThumbnailComponent />
+          </div>
+        ) : game.thumbnail ? (
           <div className="w-full overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant/60">
             <img
               src={game.thumbnail}
@@ -29,23 +39,35 @@ export default function GameCard({ game }) {
         )}
 
         <div className="flex flex-col gap-gutter-xs">
-          <h3 className="font-headline text-headline-md text-on-surface text-balance">
+          <h3 className="font-headline font-tamil text-headline-md text-on-surface text-balance">
             {game.title}
           </h3>
+          {game.subtitle && (
+            <p className="font-label text-label-sm text-primary">
+              {game.subtitle}
+            </p>
+          )}
           {game.description && (
-            <p className="font-body text-body-md text-on-surface-variant text-pretty">
+            <p className="font-body font-tamil text-body-md text-on-surface-variant text-pretty">
               {game.description}
             </p>
           )}
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
-        {Array.isArray(game.ageGroups) && game.ageGroups.length > 0 && (
-          <span className="inline-flex items-center px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm border border-outline-variant">
-            {t(`home.filters.${game.ageGroups[0]}`, game.ageGroups[0])}
-          </span>
-        )}
+      <div className="flex items-center justify-between gap-gutter-sm pt-gutter-xs flex-wrap">
+        <div className="flex items-center gap-gutter-xs flex-wrap">
+          {ageLabel && (
+            <span className="inline-flex items-center px-gutter-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm border border-outline-variant">
+              {ageLabel}
+            </span>
+          )}
+          {game.category && (
+            <span className="inline-flex items-center px-gutter-sm py-1 rounded-full bg-primary-container/50 text-on-primary-container font-label text-label-sm">
+              {game.category}
+            </span>
+          )}
+        </div>
 
         <Link
           to={`/play/${game.id}`}

@@ -9,6 +9,12 @@ export default function GameWrapper({
   showRewardModal = false,
   onCloseRewardModal,
   onPlayAgain,
+  rewardTitle,
+  rewardSubtitle,
+  playAgainLabel,
+  secondaryActionLabel,
+  onSecondaryAction,
+  continueLabel,
   children,
 }) {
   const { t } = useTranslation();
@@ -34,7 +40,7 @@ export default function GameWrapper({
             </Link>
 
             {title && (
-              <h1 className="font-headline text-headline-md text-on-surface tracking-tight">
+              <h1 className="font-headline font-tamil text-headline-md text-on-surface tracking-tight">
                 {title}
               </h1>
             )}
@@ -130,11 +136,11 @@ export default function GameWrapper({
               </span>
             </div>
 
-            <h2 id="reward-modal-title" className="font-headline text-headline-lg text-on-surface">
-              {t('gameWrapper.rewardModal.title')}
+            <h2 id="reward-modal-title" className="font-headline font-tamil text-headline-lg text-on-surface">
+              {rewardTitle || t('gameWrapper.rewardModal.title')}
             </h2>
-            <p className="font-body text-body-md text-on-surface-variant">
-              {t('gameWrapper.rewardModal.subtitle')}
+            <p className="font-body font-tamil text-body-md text-on-surface-variant text-pretty">
+              {rewardSubtitle || t('gameWrapper.rewardModal.subtitle')}
             </p>
 
             {rewardStars > 0 && (
@@ -151,16 +157,25 @@ export default function GameWrapper({
                 <button
                   type="button"
                   onClick={onPlayAgain}
-                  className="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm border border-outline-variant hover:bg-primary-container/50 cursor-pointer"
+                  className="px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary font-label font-tamil text-label-sm shadow-[0_4px_0_#CA8100] hover:brightness-105 cursor-pointer"
                 >
-                  {t('gameWrapper.rewardModal.playAgainButton')}
+                  {playAgainLabel || t('gameWrapper.rewardModal.playAgainButton')}
+                </button>
+              )}
+              {secondaryActionLabel && onSecondaryAction && (
+                <button
+                  type="button"
+                  onClick={onSecondaryAction}
+                  className="px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant font-label font-tamil text-label-sm border border-outline-variant hover:bg-primary-container/50 cursor-pointer"
+                >
+                  {secondaryActionLabel}
                 </button>
               )}
               <Link
                 to="/home"
-                className="px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary font-label text-label-sm shadow-[0_4px_0_#CA8100] hover:brightness-105"
+                className="px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label font-tamil text-label-sm shadow-[0_3px_0_#005049] hover:brightness-105"
               >
-                {t('gameWrapper.rewardModal.continueButton')}
+                {continueLabel || t('gameWrapper.rewardModal.continueButton')}
               </Link>
             </div>
           </div>
