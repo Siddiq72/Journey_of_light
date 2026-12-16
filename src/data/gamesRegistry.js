@@ -1,3 +1,4 @@
+import IslamicJourneyMapGame, { JourneyMapThumbnail } from '../games/IslamicJourneyMapGame';
 import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGame';
 import TamilMatchingGame, { MatchingGameThumbnail } from '../games/TamilMatchingGame';
 import TamilQuizGame, { TamilQuizThumbnail } from '../games/TamilQuizGame';
@@ -63,5 +64,19 @@ export const gamesRegistry = [
     icon: 'style',
     thumbnailComponent: TrumpCardsThumbnail,
     component: TamilTrumpCardsGame,
+  },
+  {
+    id: 'tamil-journey-map',
+    title: 'வாழ்க்கை வரலாற்றுப் பயண வரைபடம்',
+    subtitle: 'Seerah & Prophets Journey Map',
+    description:
+      'நபிகளாரின் 7 முக்கிய வாழ்க்கைப் படிகள் மற்றும் 25 நபிமார்களின் வரலாற்றுப் பாதையில் பயணித்து நட்சத்திரங்களை வெல்லுங்கள்!',
+    ageGroup: '7-9',
+    category: 'Prophets & Seerah',
+    ageGroups: ['ages-7-9'],
+    categories: ['prophets-seerah'],
+    icon: 'map',
+    thumbnailComponent: JourneyMapThumbnail,
+    component: IslamicJourneyMapGame,
   },
 ];
