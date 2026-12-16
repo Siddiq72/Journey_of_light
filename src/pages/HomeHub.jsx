@@ -50,20 +50,22 @@ export default function HomeHub() {
     if (activeFilter === 'all') {
       return gamesRegistry;
     }
+    const normalize = (val) => String(val || '').replace(/[–—]/g, '-').toLowerCase();
     const labelMap = {
-      'ages-4-6': '4–6',
-      'ages-7-9': '7–9',
-      'ages-10-plus': '10+',
-      'quran-duas': 'Quran & Duas',
-      'daily-habits': 'Daily Habits',
-      'prophets-seerah': 'Prophets & Seerah',
+      'ages-4-6': ['4-6', '4–6'],
+      'ages-7-9': ['7-9', '7–9'],
+      'ages-10-plus': ['10+'],
+      'quran-duas': ['quran & duas'],
+      'daily-habits': ['daily habits'],
+      'prophets-seerah': ['prophets & seerah'],
     };
-    const mappedLabel = labelMap[activeFilter];
+    const aliases = labelMap[activeFilter] || [];
     return gamesRegistry.filter(
       (game) =>
         game.ageGroups?.includes(activeFilter) ||
         game.categories?.includes(activeFilter) ||
-        (mappedLabel && (game.ageGroup === mappedLabel || game.category === mappedLabel))
+        aliases.includes(normalize(game.ageGroup)) ||
+        aliases.includes(normalize(game.category))
     );
   }, [activeFilter]);
 

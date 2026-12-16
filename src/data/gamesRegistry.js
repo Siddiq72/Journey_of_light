@@ -1,4 +1,5 @@
 import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGame';
+import TamilMatchingGame, { MatchingGameThumbnail } from '../games/TamilMatchingGame';
 import TamilQuizGame, { TamilQuizThumbnail } from '../games/TamilQuizGame';
 
 /**
@@ -33,5 +34,19 @@ export const gamesRegistry = [
     icon: 'casino',
     thumbnailComponent: SpinWheelThumbnail,
     component: SpinWheelQuizGame,
+  },
+  {
+    id: 'tamil-matching-game',
+    title: 'பொருத்துக விளையாட்டு',
+    subtitle: 'Islamic Line Matching',
+    description:
+      'இஸ்லாத்தின் ஐம்பெரும் கடமைகள் மற்றும் நபிமார்களின் அடையாளங்களைக் கோடுகள் இணைத்துப் பொருத்தி மகிழுங்கள்!',
+    ageGroup: '4-6',
+    category: 'Daily Habits',
+    ageGroups: ['ages-4-6'],
+    categories: ['daily-habits', 'prophets-seerah'],
+    icon: 'conversion_path',
+    thumbnailComponent: MatchingGameThumbnail,
+    component: TamilMatchingGame,
   },
 ];
