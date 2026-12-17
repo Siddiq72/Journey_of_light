@@ -1,5 +1,6 @@
 import GoodDeedsWheelGame, { GoodDeedsWheelThumbnail } from '../games/GoodDeedsWheelGame';
 import IslamicJourneyMapGame, { JourneyMapThumbnail } from '../games/IslamicJourneyMapGame';
+import IslamicPathBoardGame, { PathBoardThumbnail } from '../games/IslamicPathBoardGame';
 import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGame';
 import TamilMatchingGame, { MatchingGameThumbnail } from '../games/TamilMatchingGame';
 import TamilQuizGame, { TamilQuizThumbnail } from '../games/TamilQuizGame';
@@ -93,5 +94,19 @@ export const gamesRegistry = [
     icon: 'volunteer_activism',
     thumbnailComponent: GoodDeedsWheelThumbnail,
     component: GoodDeedsWheelGame,
+  },
+  {
+    id: 'islamic-path-board',
+    title: 'இஸ்லாமிய பரமபதம்',
+    subtitle: 'Path to Jannah Board Game',
+    description:
+      'பகடை இல்லாமல் நற்செயல் அட்டைகள் மற்றும் தமிழ் கேள்விகள் மூலம் 1 முதல் 100 வரை முன்னேறும் இஸ்லாமியப் பரமபதம்!',
+    ageGroup: '7-9',
+    category: 'Daily Habits',
+    ageGroups: ['ages-7-9'],
+    categories: ['daily-habits'],
+    icon: 'route',
+    thumbnailComponent: PathBoardThumbnail,
+    component: IslamicPathBoardGame,
   },
 ];
