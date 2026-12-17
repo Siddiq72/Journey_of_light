@@ -1,46 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppState } from '../context/AppContext';
-import { PROPHETS_TRAIL, SEERAH_TRAIL } from '../data/islamicJourneyData';
+import { mapCoords, PROPHETS_TRAIL, SEERAH_TRAIL } from '../data/islamicJourneyData';
 import { useAudio } from '../hooks/useAudio';
-
-const SEERAH_COORDS = [
-  { x: 115, y: 405 },
-  { x: 245, y: 290 },
-  { x: 165, y: 125 },
-  { x: 400, y: 88 },
-  { x: 585, y: 165 },
-  { x: 495, y: 315 },
-  { x: 685, y: 392 },
-];
-
-const PROPHETS_COORDS = Array.from({ length: 25 }, (_, index) => {
-  const row = Math.floor(index / 5);
-  const colInRow = index % 5;
-  const col = row % 2 === 0 ? colInRow : 4 - colInRow;
-  return {
-    x: 95 + col * 165,
-    y: 88 + row * 122,
-  };
-});
-
-function buildSmoothPath(coords) {
-  if (!coords.length) return '';
-  let d = `M ${coords[0].x} ${coords[0].y}`;
-  for (let i = 1; i < coords.length; i += 1) {
-    const prev = coords[i - 1];
-    const curr = coords[i];
-    const midX = (prev.x + curr.x) / 2;
-    const midY = (prev.y + curr.y) / 2;
-    if (Math.abs(prev.y - curr.y) > 60 && Math.abs(prev.x - curr.x) < 20) {
-      // Serpentine U-turn around the side edge
-      const bulge = curr.x > 400 ? 64 : -64;
-      d += ` C ${prev.x + bulge} ${prev.y}, ${curr.x + bulge} ${curr.y}, ${curr.x} ${curr.y}`;
-    } else {
-      d += ` Q ${prev.x} ${midY}, ${midX} ${midY} T ${curr.x} ${curr.y}`;
-    }
-  }
-  return d;
-}
 
 function shuffleArray(items) {
   const copy = [...items];
@@ -219,8 +180,7 @@ export default function IslamicJourneyMapGame({ onRoundComplete, onResetModal })
 
   const [mode, setMode] = useState('seerah'); // 'seerah' | 'prophets'
   const trail = mode === 'seerah' ? SEERAH_TRAIL : PROPHETS_TRAIL;
-  const coords = mode === 'seerah' ? SEERAH_COORDS : PROPHETS_COORDS;
-  const viewBox = mode === 'seerah' ? { w: 800, h: 500 } : { w: 850, h: 660 };
+  const coords = mode === 'seerah' ? mapCoords.seerah : mapCoords.prophets;
   const completionBonus = mode === 'seerah' ? 5 : 10;
 
   const [completedIds, setCompletedIds] = useState([]);
@@ -340,13 +300,11 @@ export default function IslamicJourneyMapGame({ onRoundComplete, onResetModal })
     }
   };
 
-  const fullPathD = useMemo(() => buildSmoothPath(coords), [coords]);
-  const completedCoords = useMemo(
-    () => coords.slice(0, unlockedStepNumber),
-    [coords, unlockedStepNumber]
-  );
-  const completedPathD = useMemo(() => buildSmoothPath(completedCoords), [completedCoords]);
-  const walkerCoord = coords[unlockedStepNumber - 1] || coords[0];
+  const mapImageSrc = mode === 'seerah' ? '/images/seerah-map.jpg' : '/images/prophets-map.jpg';
+  const mapImageAlt =
+    mode === 'seerah'
+      ? 'நபி (ஸல்) அவர்களின் வாழ்க்கை வரலாறு பயண வரைபடம்'
+      : '25 நபிமார்கள் வரலாற்றுப் பாதை வரைபடம்';
 
   return (
     <section lang="ta" className="w-full max-w-5xl flex flex-col gap-gutter-lg font-['Noto_Sans_Tamil']">
@@ -407,205 +365,83 @@ export default function IslamicJourneyMapGame({ onRoundComplete, onResetModal })
         </div>
       </div>
 
-      {/* Ornate Illustrated Map Scroll Board */}
-      <div className="relative w-full rounded-xl bg-gradient-to-br from-[#FFFDF7] via-[#FEFCF6] to-[#FFEEDE]/75 border-2 border-[#0D9488]/30 border-b-4 border-b-[#0D9488]/40 p-2 sm:p-gutter-lg shadow-[0_16px_40px_-10px_rgba(13,148,136,0.18)] overflow-hidden">
-        {/* Scroll Top & Bottom Decorative Gold Trim */}
-        <div
-          className="relative w-full overflow-hidden rounded-lg border border-warm-gold/40 bg-[#FFFDF7]/80"
-          style={{ aspectRatio: `${viewBox.w} / ${viewBox.h}` }}
-        >
-          {/* SVG Map Background, Landscape Accents, Compass Rose & Winding Dotted Path */}
-          <svg
-            viewBox={`0 0 ${viewBox.w} ${viewBox.h}`}
-            className="w-full h-full block"
-            aria-hidden="true"
-          >
-            <defs>
-              <radialGradient id="map-parchment-glow" cx="50%" cy="50%" r="60%">
-                <stop offset="0%" stopColor="#FFFDF7" />
-                <stop offset="70%" stopColor="#FEF9E7" />
-                <stop offset="100%" stopColor="#F5EFE0" />
-              </radialGradient>
-            </defs>
+      {/* Image-Backed Interactive Map Canvas */}
+      <div className="w-full overflow-x-auto pb-2">
+        <div className="relative min-w-[540px] w-full overflow-hidden rounded-2xl shadow-lg border-2 border-[#0D9488]/30 bg-[#FFFDF7]">
+          <img
+            src={mapImageSrc}
+            alt={mapImageAlt}
+            draggable={false}
+            className="w-full h-auto block select-none"
+          />
 
-            <rect x="0" y="0" width={viewBox.w} height={viewBox.h} fill="url(#map-parchment-glow)" />
+          {/* Percentage-Positioned Clickable Milestone Pins */}
+          {trail.map((step) => {
+            const pin = coords.find((c) => c.id === step.id);
+            if (!pin) return null;
 
-            {/* Subtle Ornamental Corner Brackets */}
-            <path d="M 16 42 L 16 16 L 42 16" fill="none" stroke="#0D9488" strokeOpacity="0.35" strokeWidth="3" />
-            <path
-              d={`M ${viewBox.w - 42} 16 L ${viewBox.w - 16} 16 L ${viewBox.w - 16} 42`}
-              fill="none"
-              stroke="#0D9488"
-              strokeOpacity="0.35"
-              strokeWidth="3"
-            />
-            <path
-              d={`M 16 ${viewBox.h - 42} L 16 ${viewBox.h - 16} L 42 ${viewBox.h - 16}`}
-              fill="none"
-              stroke="#0D9488"
-              strokeOpacity="0.35"
-              strokeWidth="3"
-            />
-            <path
-              d={`M ${viewBox.w - 42} ${viewBox.h - 16} L ${viewBox.w - 16} ${viewBox.h - 16} L ${viewBox.w - 16} ${viewBox.h - 42}`}
-              fill="none"
-              stroke="#0D9488"
-              strokeOpacity="0.35"
-              strokeWidth="3"
-            />
-
-            {/* Desert Dunes & Celestial Landscape Accents for Seerah Map */}
-            {mode === 'seerah' && (
-              <g opacity="0.5">
-                <path d="M 20 460 Q 160 410, 310 460 T 620 460 T 790 445 L 800 500 L 0 500 Z" fill="#FDE68A" fillOpacity="0.45" />
-                <path d="M 320 60 Q 400 20, 480 60" fill="none" stroke="#0D9488" strokeOpacity="0.2" strokeWidth="2" strokeDasharray="4 4" />
-              </g>
-            )}
-
-            {/* Compass Rose ("திசைகள் - N/S/E/W") */}
-            <g transform={`translate(${viewBox.w - 64}, 62)`}>
-              <circle cx="0" cy="0" r="34" fill="#FFFDF7" fillOpacity="0.92" stroke="#0D9488" strokeWidth="2" />
-              <circle cx="0" cy="0" r="27" fill="none" stroke="#F59E0B" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="2 3" />
-              <path d="M 0 -18 L 5 0 L 0 18 L -5 0 Z" fill="#F59E0B" />
-              <path d="M -18 0 L 0 -5 L 18 0 L 0 5 Z" fill="#0D9488" />
-              <circle cx="0" cy="0" r="3.5" fill="#FFFDF7" stroke="#006A61" strokeWidth="1.5" />
-              <text x="0" y="-21" textAnchor="middle" fill="#006A61" style={{ fontSize: '9px', fontWeight: 800 }}>
-                N
-              </text>
-              <text x="0" y="29" textAnchor="middle" fill="#006A61" style={{ fontSize: '9px', fontWeight: 800 }}>
-                S
-              </text>
-              <text x="23" y="3" textAnchor="middle" fill="#006A61" style={{ fontSize: '9px', fontWeight: 800 }}>
-                E
-              </text>
-              <text x="-23" y="3" textAnchor="middle" fill="#006A61" style={{ fontSize: '9px', fontWeight: 800 }}>
-                W
-              </text>
-              <text
-                x="0"
-                y="46"
-                textAnchor="middle"
-                fill="#006A61"
-                style={{ fontFamily: '"Noto Sans Tamil", sans-serif', fontSize: '9.5px', fontWeight: 700 }}
-              >
-                திசைகள்
-              </text>
-            </g>
-
-            {/* Base Winding Path */}
-            <path d={fullPathD} fill="none" stroke="#D8E5E2" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
-
-            {/* Dotted Golden Trail */}
-            <path
-              d={fullPathD}
-              fill="none"
-              stroke="#F59E0B"
-              strokeOpacity="0.65"
-              strokeWidth="4"
-              strokeDasharray="8 10"
-              strokeLinecap="round"
-            />
-
-            {/* Completed Emerald Trail */}
-            {completedCoords.length > 1 && (
-              <path
-                d={completedPathD}
-                fill="none"
-                stroke="#0D9488"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            )}
-          </svg>
-
-          {/* Interactive Step Nodes Overlay */}
-          {trail.map((step, idx) => {
-            const coord = coords[idx];
             const isDone = completedIds.includes(step.id);
             const isCurrent = step.id === unlockedStepNumber && !journeyComplete;
             const isLocked = step.id > unlockedStepNumber;
 
-            const leftPct = `${(coord.x / viewBox.w) * 100}%`;
-            const topPct = `${(coord.y / viewBox.h) * 100}%`;
-
             return (
               <div
-                key={step.id}
-                style={{ left: leftPct, top: topPct }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center"
+                key={`${mode}-${step.id}`}
+                style={{
+                  top: `${pin.y}%`,
+                  left: `${pin.x}%`,
+                  transform: 'translate(-50%, -50%)',
+                }}
+                className="absolute z-10 flex items-center justify-center"
               >
+                {/* Pulsing golden-emerald halo for current active step */}
+                {isCurrent && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -m-1.5 rounded-full bg-[#F59E0B]/55 animate-ping"
+                  />
+                )}
+
                 <button
                   type="button"
                   onClick={() => openStepModal(step)}
                   aria-label={step.name}
-                  className={`relative flex items-center justify-center rounded-full border-2 transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-deep-emerald-teal/40 ${
+                  title={step.name}
+                  className={`relative flex items-center justify-center gap-0.5 rounded-full border-2 font-label font-extrabold transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-deep-emerald-teal/40 ${
                     mode === 'seerah'
-                      ? 'w-11 h-11 min-[420px]:w-13 min-[420px]:h-13 sm:w-16 sm:h-16'
-                      : 'w-7 h-7 min-[420px]:w-9 min-[420px]:h-9 sm:w-11 sm:h-11'
+                      ? 'min-w-[38px] h-[38px] sm:min-w-[44px] sm:h-[44px] px-1.5 text-[14px] sm:text-[16px]'
+                      : 'min-w-[30px] h-[30px] sm:min-w-[34px] sm:h-[34px] px-1 text-[11px] sm:text-[13px]'
                   } ${
                     isDone
-                      ? 'bg-[#0D9488] border-[#FFFDF7] text-white shadow-[0_4px_0_#005049] hover:scale-105 cursor-pointer'
+                      ? 'bg-[#0D9488] border-[#FFFDF7] text-white shadow-[0_4px_10px_rgba(0,106,97,0.45)] hover:scale-110 cursor-pointer'
                       : isCurrent
-                      ? 'bg-[#F59E0B] border-[#FFFDF7] text-[#2A1700] shadow-[0_0_0_6px_rgba(245,158,11,0.28),0_4px_0_#CA8100] animate-pulse hover:scale-110 cursor-pointer'
-                      : 'bg-surface-container-high border-outline-variant text-on-surface-variant/60 cursor-not-allowed'
+                      ? 'bg-[#F59E0B] border-[#FFFDF7] text-[#2A1700] shadow-[0_0_0_4px_rgba(13,148,136,0.35),0_6px_14px_rgba(245,158,11,0.55)] animate-bounce hover:scale-110 cursor-pointer'
+                      : 'bg-white/85 backdrop-blur-[2px] border-outline-variant text-on-surface-variant shadow-sm cursor-not-allowed'
                   }`}
                 >
-                  {mode === 'seerah' ? (
-                    <MilestoneIcon type={step.icon} className="w-6 h-6 sm:w-8 sm:h-8" />
-                  ) : step.badge ? (
-                    <MilestoneIcon type={step.icon} className="w-4 h-4 sm:w-6 sm:h-6" />
-                  ) : (
-                    <span className="font-label text-[10px] sm:text-[13px] font-extrabold">
-                      {step.id}
+                  <span>{step.id}</span>
+
+                  {isDone && (
+                    <span
+                      className="material-symbols-outlined text-[13px] sm:text-[15px] leading-none"
+                      aria-hidden="true"
+                    >
+                      check
                     </span>
                   )}
 
-                  {/* Step Number / Check Mini Badge */}
-                  <span
-                    className={`absolute -top-1.5 -right-1.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center text-[9px] sm:text-[10px] font-extrabold border border-white ${
-                      isDone
-                        ? 'bg-[#006A61] text-white'
-                        : isCurrent
-                        ? 'bg-[#121E1C] text-[#FDE68A]'
-                        : 'bg-outline-variant text-on-surface-variant'
-                    }`}
-                  >
-                    {isDone ? '✓' : isLocked ? '•' : step.id}
-                  </span>
+                  {isLocked && (
+                    <span
+                      className="material-symbols-outlined text-[11px] sm:text-[12px] opacity-75 leading-none"
+                      aria-hidden="true"
+                    >
+                      lock
+                    </span>
+                  )}
                 </button>
-
-                {/* Concise Map Label */}
-                <span
-                  className={`mt-1 px-1.5 py-0.5 rounded-md font-tamil font-bold text-center leading-tight pointer-events-none max-w-[78px] sm:max-w-[125px] truncate ${
-                    mode === 'seerah'
-                      ? 'text-[9px] sm:text-[11px] bg-white/90 text-on-surface shadow-xs'
-                      : 'hidden min-[440px]:block text-[9px] sm:text-[10px] bg-white/85 text-on-surface'
-                  }`}
-                >
-                  {step.name.split(' (')[0]}
-                </span>
               </div>
             );
           })}
-
-          {/* Animated Walker Avatar */}
-          {!journeyComplete && walkerCoord && (
-            <div
-              aria-hidden="true"
-              style={{
-                left: `${(walkerCoord.x / viewBox.w) * 100}%`,
-                top: `${(walkerCoord.y / viewBox.h) * 100}%`,
-              }}
-              className="pointer-events-none absolute -translate-x-1/2 -translate-y-[125%] z-20 transition-all duration-700 ease-out"
-            >
-              <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-primary text-secondary border-2 border-white shadow-[0_6px_14px_rgba(0,106,97,0.4)] flex items-center justify-center animate-bounce">
-                <span className="material-symbols-outlined text-[18px] sm:text-[22px]" aria-hidden="true">
-                  hiking
-                </span>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 

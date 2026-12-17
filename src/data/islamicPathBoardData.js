@@ -5,23 +5,74 @@ export const LADDERS = {
   5: { to: 16, label: 'பெற்றோருக்கு உதவுதல்' },
   8: { to: 25, label: 'உண்மை பேசுதல்' },
   33: { to: 47, label: 'ஐவேளைத் தொழுகை' },
-  42: { to: 63, label: 'தர்மம் செய்தல் (ஸதகா)' },
+  42: { to: 63, label: 'தர்மம் செய்தல்' },
+  51: { to: 69, label: 'குர்ஆன் ஓதுதல்' },
   62: { to: 81, label: 'பெரியோரை மதித்தல்' },
-  70: { to: 89, label: 'குர்ஆன் ஓதுதல்' },
   73: { to: 92, label: 'ஸலவாத் கூறுதல்' },
 };
 
 export const SNAKES = {
   18: { to: 4, label: 'உணவை வீணாக்குதல்' },
-  27: { to: 13, label: 'பொய் சொல்லுதல்' },
   22: { to: 9, label: 'கோபப்படுதல்' },
-  51: { to: 34, label: 'கேலி செய்தல்' },
+  27: { to: 13, label: 'பொய் சொல்லுதல்' },
+  49: { to: 34, label: 'கேலி செய்தல்' },
   54: { to: 36, label: 'தொழுகையைத் தவறவிடுதல்' },
   68: { to: 57, label: 'பெற்றோரை எதிர்த்தல்' },
   77: { to: 64, label: 'பெருமை கொள்ளுதல்' },
 };
 
-export const QUIZ_TILES = [10, 20, 30, 50, 60, 80];
+export const QUIZ_TILES = [10, 20, 30, 50, 70, 80];
+
+export const PATH_TO_JANNAH_BOARD = {
+  id: 'path-to-jannah',
+  tabLabel: 'பலகை 1: சொர்க்கத்திற்கான பாதை',
+  title: 'இஸ்லாமிய பரமபதம் — சொர்க்கத்திற்கான பாதை',
+  subtitle: 'நற்செயல் அட்டை அல்லது கேள்விகளுக்குப் பதிலளித்து 100-வது கட்டத்தை அடையுங்கள்!',
+  startLabel: 'பிஸ்மில்லாஹ் (ஆரம்பம்)',
+  finishLabel: 'ஜன்னத்துல் ஃபிர்தௌஸ் (வெற்றி)',
+  ladders: LADDERS,
+  snakes: SNAKES,
+  quizTiles: QUIZ_TILES,
+  quizLabels: {
+    50: 'BONUS QUIZ!',
+  },
+};
+
+export const GOOD_CHARACTER_BOARD = {
+  id: 'good-character',
+  tabLabel: 'பலகை 2: நல்லொழுக்கப் பரமபதம்',
+  title: 'நல்லொழுக்கப் பரமபதம்',
+  subtitle: 'சிறுவர்களுக்கான நற்செயல்கள் மற்றும் நற்பண்புகள் பலகை',
+  startLabel: 'ஆரம்பம் பிஸ்மில்லாஹ்',
+  finishLabel: 'வெற்றி! அல்ஹம்துலில்லாஹ்',
+  ladders: {
+    4: { to: 23, label: 'ஸலாம் கூறுதல்' },
+    14: { to: 36, label: 'உண்மை பேசுதல்' },
+    28: { to: 49, label: 'தர்மம் (ஸதகா)' },
+    35: { to: 58, label: 'பெற்றோருக்குக் கீழ்ப்படிதல்' },
+    43: { to: 66, label: 'தொழுகை' },
+    51: { to: 74, label: 'ஏழைகளுக்கு உதவுதல்' },
+    62: { to: 84, label: 'குர்ஆன் ஓதுதல்' },
+    72: { to: 91, label: 'நோன்பு நோற்றல்' },
+    83: { to: 97, label: 'மன்னித்தல்' },
+    96: { to: 100, label: 'நல்லொழுக்கம்' },
+  },
+  snakes: {
+    25: { to: 5, label: 'பொய் பேசுதல்' },
+    32: { to: 11, label: 'சுத்தமின்மை' },
+    48: { to: 15, label: 'பிறரைக் கேலி செய்தல்' },
+    55: { to: 19, label: 'கோபப்படுதல்' },
+    67: { to: 31, label: 'வீண் விரயம்' },
+    76: { to: 38, label: 'சோம்பேறித்தனம்' },
+    86: { to: 45, label: 'புறம் பேசுதல்' },
+    94: { to: 53, label: 'அகந்தை' },
+    99: { to: 24, label: 'பொறாமை' },
+  },
+  quizTiles: [10, 20, 30, 50, 60, 80],
+  quizLabels: {},
+};
+
+export const BOARDS = [PATH_TO_JANNAH_BOARD, GOOD_CHARACTER_BOARD];
 
 export const DEED_CARDS = [
   {

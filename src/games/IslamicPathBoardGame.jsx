@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useAppState } from '../context/AppContext';
 import {
+  BOARDS,
   DEED_CARDS,
-  LADDERS,
   QUIZ_MAX_CONSECUTIVE,
   QUIZ_STEPS_PER_CORRECT,
-  QUIZ_TILES,
-  SNAKES,
 } from '../data/islamicPathBoardData';
 import { TAMIL_QUIZ_QUESTIONS } from '../data/tamilQuizData';
 import { useAudio } from '../hooks/useAudio';
@@ -115,6 +113,15 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
 
   const boardCells = useMemo(() => buildBoardCells(), []);
 
+  const [activeBoardId, setActiveBoardId] = useState(BOARDS[0].id);
+  const activeBoard = useMemo(
+    () => BOARDS.find((board) => board.id === activeBoardId) || BOARDS[0],
+    [activeBoardId]
+  );
+  const activeLadders = activeBoard.ladders;
+  const activeSnakes = activeBoard.snakes;
+  const activeQuizTiles = activeBoard.quizTiles;
+
   const [playerCount, setPlayerCount] = useState(1);
   const [positions, setPositions] = useState([1, 1]);
   const [currentPlayer, setCurrentPlayer] = useState(0); // 0 or 1
@@ -129,6 +136,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
   const [quizStatus, setQuizStatus] = useState('answering'); // 'answering' | 'correct' | 'wrong'
   const [boardEvent, setBoardEvent] = useState(null); // { type: 'ladder' | 'snake', from, to, label }
   const [winnerIndex, setWinnerIndex] = useState(null);
+  const [inspectedTile, setInspectedTile] = useState(null);
   const [statusLog, setStatusLog] = useState('பிஸ்மில்லாஹ்! நற்செயல் அட்டை அல்லது கேள்வி முறையைத் தேர்ந்தெடுக்கவும்.');
   const [overlayGeometry, setOverlayGeometry] = useState({ ladders: [], snakes: [] });
 
@@ -164,7 +172,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
       };
     };
 
-    const ladders = Object.entries(LADDERS)
+    const ladders = Object.entries(activeLadders)
       .map(([fromStr, info]) => {
         const from = Number(fromStr);
         const start = getCenter(from);
@@ -174,7 +182,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
       })
       .filter(Boolean);
 
-    const snakes = Object.entries(SNAKES)
+    const snakes = Object.entries(activeSnakes)
       .map(([fromStr, info]) => {
         const from = Number(fromStr);
         const start = getCenter(from);
@@ -185,12 +193,12 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
       .filter(Boolean);
 
     setOverlayGeometry({ ladders, snakes });
-  }, []);
+  }, [activeLadders, activeSnakes]);
 
   useLayoutEffect(() => {
     const frameId = requestAnimationFrame(measureOverlay);
     return () => cancelAnimationFrame(frameId);
-  }, [measureOverlay, playerCount]);
+  }, [measureOverlay, playerCount, activeBoardId]);
 
   useEffect(() => {
     const handleResize = () => requestAnimationFrame(measureOverlay);
@@ -225,10 +233,11 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
   }, []);
 
   const resetGame = useCallback(
-    (nextPlayerCount = playerCount) => {
+    (nextPlayerCount = playerCount, nextBoardId = activeBoardId) => {
       clearMoveTimer();
       onResetModal?.();
       playSfx('tap');
+      setActiveBoardId(nextBoardId);
       setPlayerCount(nextPlayerCount);
       setPositions([1, 1]);
       setCurrentPlayer(0);
@@ -241,9 +250,10 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
       setQuizStatus('answering');
       setBoardEvent(null);
       setWinnerIndex(null);
+      setInspectedTile(null);
       setStatusLog('பிஸ்மில்லாஹ்! நற்செயல் அட்டை அல்லது கேள்வி முறையைத் தேர்ந்தெடுக்கவும்.');
     },
-    [clearMoveTimer, onResetModal, playSfx, playerCount]
+    [activeBoardId, clearMoveTimer, onResetModal, playSfx, playerCount]
   );
 
   const finishTurn = useCallback(
@@ -266,7 +276,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
       setPhase('victory');
       addStars(5);
       playSfx('star');
-      setStatusLog('அல்ஹம்துலில்லாஹ்! ஜன்னத்துல் ஃபிர்தௌஸ் (வெற்றி)!');
+      setStatusLog(`${activeBoard.finishLabel}!`);
 
       const winnerLabel =
         playerCount === 2 ? `வீரர் ${winningPlayerIdx + 1}` : 'நீங்கள்';
@@ -275,10 +285,10 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
         rewardTitle: 'அல்ஹம்துலில்லாஹ்!',
         rewardSubtitle: `${winnerLabel} 100-வது கட்டத்தை அடைந்து +5 நட்சத்திரங்கள் வென்றுள்ளீர்கள்!`,
         playAgainLabel: 'மீண்டும் விளையாடு',
-        onPlayAgain: () => resetGame(playerCount),
+        onPlayAgain: () => resetGame(playerCount, activeBoardId),
       });
     },
-    [addStars, onRoundComplete, playSfx, playerCount, resetGame]
+    [activeBoard.finishLabel, activeBoardId, addStars, onRoundComplete, playSfx, playerCount, resetGame]
   );
 
   const evaluateLanding = useCallback(
@@ -288,8 +298,8 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
         return;
       }
 
-      if (LADDERS[landedTile]) {
-        const ladder = LADDERS[landedTile];
+      if (activeLadders[landedTile]) {
+        const ladder = activeLadders[landedTile];
         playSfx('star');
         setBoardEvent({
           type: 'ladder',
@@ -302,8 +312,8 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
         return;
       }
 
-      if (SNAKES[landedTile]) {
-        const snake = SNAKES[landedTile];
+      if (activeSnakes[landedTile]) {
+        const snake = activeSnakes[landedTile];
         playSfx('wrong');
         setBoardEvent({
           type: 'snake',
@@ -316,7 +326,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
         return;
       }
 
-      if (QUIZ_TILES.includes(landedTile)) {
+      if (activeQuizTiles.includes(landedTile)) {
         playSfx('tap');
         setCurrentQuiz(pullUnplayedQuestion());
         setSelectedOption(null);
@@ -330,7 +340,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
         playerCount === 2 ? `வீரர் ${playerIdx === 0 ? 2 : 1} முறை!` : 'அடுத்த சுற்றுக்குத் தயார்!';
       finishTurn(`கட்டம் ${landedTile}-ல் நின்றீர்கள். ${nextName}`);
     },
-    [finishTurn, playSfx, playerCount, pullUnplayedQuestion, triggerVictory]
+    [activeLadders, activeQuizTiles, activeSnakes, finishTurn, playSfx, playerCount, pullUnplayedQuestion, triggerVictory]
   );
 
   const animateTokenSteps = useCallback(
@@ -483,15 +493,15 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
   const activePlayerLabel = playerCount === 2 ? `வீரர் ${currentPlayer + 1}` : 'உங்கள் முறை';
 
   return (
-    <section lang="ta" className="w-full max-w-6xl flex flex-col gap-gutter-lg font-['Noto_Sans_Tamil']">
+    <section lang="ta" className="w-full max-w-7xl flex flex-col gap-gutter-lg font-['Noto_Sans_Tamil']">
       {/* Top Header Bar: Title + 1P/2P Toggle + Restart */}
       <div className="w-full rounded-xl bg-primary text-on-primary px-gutter-lg sm:px-gutter-xl py-gutter-md shadow-[0_12px_32px_-8px_rgba(13,148,136,0.28)] flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
         <div className="flex flex-col gap-0.5">
           <h2 className="font-tamil text-[20px] sm:text-[24px] font-bold leading-snug">
-            இஸ்லாமிய பரமபதம் — சொர்க்கத்திற்கான பாதை
+            {activeBoard.title}
           </h2>
           <p className="font-tamil text-[13px] sm:text-[14px] text-primary-container">
-            நற்செயல் அட்டை அல்லது கேள்விகளுக்குப் பதிலளித்து 100-வது கட்டத்தை அடையுங்கள்!
+            {activeBoard.subtitle}
           </p>
         </div>
 
@@ -499,7 +509,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
           <div className="inline-flex items-center bg-white/15 rounded-full p-1 gap-1">
             <button
               type="button"
-              onClick={() => resetGame(1)}
+              onClick={() => resetGame(1, activeBoardId)}
               aria-pressed={playerCount === 1}
               className={`px-gutter-md py-1 rounded-full font-tamil text-[13px] font-bold transition-colors cursor-pointer ${
                 playerCount === 1 ? 'bg-secondary text-on-secondary' : 'text-white hover:bg-white/15'
@@ -509,7 +519,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
             </button>
             <button
               type="button"
-              onClick={() => resetGame(2)}
+              onClick={() => resetGame(2, activeBoardId)}
               aria-pressed={playerCount === 2}
               className={`px-gutter-md py-1 rounded-full font-tamil text-[13px] font-bold transition-colors cursor-pointer ${
                 playerCount === 2 ? 'bg-secondary text-on-secondary' : 'text-white hover:bg-white/15'
@@ -521,7 +531,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
 
           <button
             type="button"
-            onClick={() => resetGame(playerCount)}
+            onClick={() => resetGame(playerCount, activeBoardId)}
             className="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-tamil text-[13px] font-bold cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
@@ -532,218 +542,369 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
         </div>
       </div>
 
+      {/* Board Selector Tabs */}
+      <div className="flex flex-wrap items-center justify-center gap-gutter-sm">
+        {BOARDS.map((board) => {
+          const isSelected = board.id === activeBoardId;
+          return (
+            <button
+              key={board.id}
+              type="button"
+              onClick={() => resetGame(playerCount, board.id)}
+              aria-pressed={isSelected}
+              className={`px-gutter-lg py-gutter-sm rounded-full font-tamil text-[14px] sm:text-[15px] font-bold transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-deep-emerald-teal/30 ${
+                isSelected
+                  ? 'bg-primary text-on-primary shadow-[0_3px_0_#005049]'
+                  : 'bg-surface-container text-on-surface-variant border border-outline-variant hover:border-deep-emerald-teal'
+              }`}
+            >
+              {board.tabLabel}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Main Split: 10x10 Board + Turn Control Panel */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         {/* Left/Center: 10x10 Zig-Zag Board */}
-        <div className="lg:col-span-7 w-full">
-          <div className="w-full rounded-xl bg-surface-container border-2 border-[#0D9488]/30 border-b-4 border-b-[#0D9488]/40 p-1.5 sm:p-gutter-md shadow-[0_14px_36px_-10px_rgba(13,148,136,0.18)]">
-            <div ref={boardRef} className="relative w-full aspect-square select-none">
-              {/* SVG Overlay for Ladders & Snakes */}
-              <svg
-                className="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
-                aria-hidden="true"
-              >
-                {/* Ladders (Emerald & Gold) */}
-                {overlayGeometry.ladders.map((ladder) => {
-                  const dx = ladder.end.x - ladder.start.x;
-                  const dy = ladder.end.y - ladder.start.y;
-                  const len = Math.hypot(dx, dy) || 1;
-                  const px = (-dy / len) * 5;
-                  const py = (dx / len) * 5;
-                  const rungs = Math.max(3, Math.floor(len / 20));
+        <div className="lg:col-span-8 w-full">
+          <div className="w-full rounded-xl bg-surface-container border-2 border-[#0D9488]/30 border-b-4 border-b-[#0D9488]/40 p-2 sm:p-gutter-md shadow-[0_14px_36px_-10px_rgba(13,148,136,0.18)]">
+            <div className="w-full overflow-x-auto pb-1">
+              <div ref={boardRef} className="relative min-w-[680px] w-full aspect-square select-none">
+                {/* SVG Overlay for Ladders & Snakes (semi-transparent so tile text stays readable on top) */}
+                <svg
+                  className="pointer-events-none absolute inset-0 w-full h-full z-10 opacity-65 overflow-visible"
+                  aria-hidden="true"
+                >
+                  {/* Ladders (Emerald & Gold) */}
+                  {overlayGeometry.ladders.map((ladder) => {
+                    const dx = ladder.end.x - ladder.start.x;
+                    const dy = ladder.end.y - ladder.start.y;
+                    const len = Math.hypot(dx, dy) || 1;
+                    const px = (-dy / len) * 5;
+                    const py = (dx / len) * 5;
+                    const rungs = Math.max(3, Math.floor(len / 22));
 
-                  return (
-                    <g key={`ladder-${ladder.from}`} opacity="0.88">
-                      <line
-                        x1={ladder.start.x + px}
-                        y1={ladder.start.y + py}
-                        x2={ladder.end.x + px}
-                        y2={ladder.end.y + py}
-                        stroke="#0D9488"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                      />
-                      <line
-                        x1={ladder.start.x - px}
-                        y1={ladder.start.y - py}
-                        x2={ladder.end.x - px}
-                        y2={ladder.end.y - py}
-                        stroke="#0D9488"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                      />
-                      {Array.from({ length: rungs }, (_, idx) => {
-                        const t = (idx + 1) / (rungs + 1);
-                        const rx = ladder.start.x + dx * t;
-                        const ry = ladder.start.y + dy * t;
-                        return (
-                          <line
-                            key={idx}
-                            x1={rx + px}
-                            y1={ry + py}
-                            x2={rx - px}
-                            y2={ry - py}
-                            stroke="#F59E0B"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                          />
-                        );
-                      })}
-                    </g>
-                  );
-                })}
+                    return (
+                      <g key={`ladder-${ladder.from}`}>
+                        <line
+                          x1={ladder.start.x + px}
+                          y1={ladder.start.y + py}
+                          x2={ladder.end.x + px}
+                          y2={ladder.end.y + py}
+                          stroke="#0D9488"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                        />
+                        <line
+                          x1={ladder.start.x - px}
+                          y1={ladder.start.y - py}
+                          x2={ladder.end.x - px}
+                          y2={ladder.end.y - py}
+                          stroke="#0D9488"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                        />
+                        {Array.from({ length: rungs }, (_, idx) => {
+                          const t = (idx + 1) / (rungs + 1);
+                          const rx = ladder.start.x + dx * t;
+                          const ry = ladder.start.y + dy * t;
+                          return (
+                            <line
+                              key={idx}
+                              x1={rx + px}
+                              y1={ry + py}
+                              x2={rx - px}
+                              y2={ry - py}
+                              stroke="#F59E0B"
+                              strokeWidth="2.4"
+                              strokeLinecap="round"
+                            />
+                          );
+                        })}
+                      </g>
+                    );
+                  })}
 
-                {/* Snakes (Soft Coral & Violet) */}
-                {overlayGeometry.snakes.map((snake) => {
-                  const pathD = buildSnakeCurvePath(
-                    snake.start.x,
-                    snake.start.y,
-                    snake.end.x,
-                    snake.end.y
-                  );
-                  return (
-                    <g key={`snake-${snake.from}`} opacity="0.84">
-                      <path
-                        d={pathD}
-                        fill="none"
-                        stroke="#FB7185"
-                        strokeWidth="6"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d={pathD}
-                        fill="none"
-                        stroke="#8B5CF6"
-                        strokeWidth="2.2"
-                        strokeDasharray="4 6"
-                        strokeLinecap="round"
-                      />
-                      <circle cx={snake.start.x} cy={snake.start.y} r="5.5" fill="#E11D48" stroke="#FFFDF7" strokeWidth="1.5" />
-                    </g>
-                  );
-                })}
-              </svg>
+                  {/* Snakes (Soft Coral & Violet) */}
+                  {overlayGeometry.snakes.map((snake) => {
+                    const pathD = buildSnakeCurvePath(
+                      snake.start.x,
+                      snake.start.y,
+                      snake.end.x,
+                      snake.end.y
+                    );
+                    return (
+                      <g key={`snake-${snake.from}`}>
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke="#FB7185"
+                          strokeWidth="5.5"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke="#8B5CF6"
+                          strokeWidth="2"
+                          strokeDasharray="4 6"
+                          strokeLinecap="round"
+                        />
+                        <circle cx={snake.start.x} cy={snake.start.y} r="5" fill="#E11D48" stroke="#FFFDF7" strokeWidth="1.5" />
+                      </g>
+                    );
+                  })}
+                </svg>
 
-              {/* 10x10 Grid */}
-              <div className="relative z-0 w-full h-full grid grid-cols-10 grid-rows-10 gap-0.5 sm:gap-1">
-                {boardCells.map(({ num, visualRow, visualCol }) => {
-                  const isStart = num === 1;
-                  const isFinish = num === 100;
-                  const isQuizTile = QUIZ_TILES.includes(num);
-                  const isLadderStart = Boolean(LADDERS[num]);
-                  const isSnakeHead = Boolean(SNAKES[num]);
-                  const altTint = (visualRow + visualCol) % 2 === 0;
+                {/* 10x10 Grid (no z-index on grid/cell so z-20 inner content renders cleanly above z-10 SVG) */}
+                <div className="w-full h-full grid grid-cols-10 grid-rows-10 gap-1">
+                  {boardCells.map(({ num, visualRow, visualCol }) => {
+                    const isStart = num === 1;
+                    const isFinish = num === 100;
+                    const isQuizTile = activeQuizTiles.includes(num);
+                    const ladderInfo = activeLadders[num];
+                    const snakeInfo = activeSnakes[num];
+                    const isLadderStart = Boolean(ladderInfo);
+                    const isSnakeHead = Boolean(snakeInfo);
+                    const altTint = (visualRow + visualCol) % 2 === 0;
 
-                  const hasP1 = positions[0] === num;
-                  const hasP2 = playerCount === 2 && positions[1] === num;
+                    const hasP1 = positions[0] === num;
+                    const hasP2 = playerCount === 2 && positions[1] === num;
 
-                  let tileBg = altTint ? 'bg-[#FFFDF7]' : 'bg-[#F2FAF8]';
-                  if (isStart) tileBg = 'bg-primary-container';
-                  else if (isFinish) tileBg = 'bg-secondary';
-                  else if (isQuizTile) tileBg = 'bg-[#FEF3C7]';
-                  else if (isLadderStart) tileBg = 'bg-[#CCFBF1]';
-                  else if (isSnakeHead) tileBg = 'bg-[#FFE4E6]';
+                    let tileBg = altTint ? 'bg-[#FFFDF7] border-outline-variant/70' : 'bg-[#F2FAF8] border-outline-variant/70';
+                    if (isStart) tileBg = 'bg-emerald-100/80 border-emerald-400';
+                    else if (isFinish) tileBg = 'bg-secondary border-amber-500';
+                    else if (isQuizTile) tileBg = 'bg-amber-50 border-amber-300';
+                    else if (isLadderStart) tileBg = 'bg-emerald-50 border-emerald-300';
+                    else if (isSnakeHead) tileBg = 'bg-rose-50 border-rose-300';
 
-                  return (
-                    <div
-                      key={num}
-                      ref={(el) => {
-                        tileRefs.current[num] = el;
-                      }}
-                      title={
-                        isStart
-                          ? '1 - பிஸ்மில்லாஹ் (ஆரம்பம்)'
-                          : isFinish
-                          ? '100 - ஜன்னத்துல் ஃபிர்தௌஸ் (வெற்றி)'
-                          : LADDERS[num]
-                          ? `${num} → ${LADDERS[num].to}: ${LADDERS[num].label}`
-                          : SNAKES[num]
-                          ? `${num} → ${SNAKES[num].to}: ${SNAKES[num].label}`
-                          : isQuizTile
-                          ? `${num} - கேள்வி`
-                          : String(num)
+                    const quizTileLabel = activeBoard.quizLabels?.[num] || 'கேள்வி';
+                    const isSpecial = isStart || isFinish || isQuizTile || isLadderStart || isSnakeHead;
+
+                    const handleInspectTile = () => {
+                      if (!isSpecial) {
+                        setInspectedTile(null);
+                        return;
                       }
-                      className={`relative rounded-[4px] sm:rounded-md border border-outline-variant/60 flex flex-col items-center justify-between p-0.5 overflow-hidden ${tileBg}`}
-                    >
-                      <span
-                        className={`font-label font-extrabold leading-none ${
-                          isFinish
-                            ? 'text-[9px] sm:text-[11px] text-on-secondary'
-                            : 'text-[8px] min-[400px]:text-[9px] sm:text-[11px] text-on-surface-variant'
-                        }`}
+                      playSfx('tap');
+                      if (isStart) {
+                        setInspectedTile({ num, kind: 'start', title: activeBoard.startLabel });
+                      } else if (isFinish) {
+                        setInspectedTile({ num, kind: 'finish', title: activeBoard.finishLabel });
+                      } else if (ladderInfo) {
+                        setInspectedTile({
+                          num,
+                          kind: 'ladder',
+                          title: ladderInfo.label,
+                          targetText: `▲ ${ladderInfo.to}-க்கு`,
+                        });
+                      } else if (snakeInfo) {
+                        setInspectedTile({
+                          num,
+                          kind: 'snake',
+                          title: snakeInfo.label,
+                          targetText: `▼ ${snakeInfo.to}-க்கு`,
+                        });
+                      } else if (isQuizTile) {
+                        setInspectedTile({
+                          num,
+                          kind: 'quiz',
+                          title: quizTileLabel,
+                          targetText: '+1 ★ & +2 படிகள்',
+                        });
+                      }
+                    };
+
+                    return (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={handleInspectTile}
+                        ref={(el) => {
+                          tileRefs.current[num] = el;
+                        }}
+                        title={
+                          isStart
+                            ? `1 - ${activeBoard.startLabel}`
+                            : isFinish
+                            ? `100 - ${activeBoard.finishLabel}`
+                            : ladderInfo
+                            ? `${num} (▲ ${ladderInfo.to}-க்கு): ${ladderInfo.label}`
+                            : snakeInfo
+                            ? `${num} (▼ ${snakeInfo.to}-க்கு): ${snakeInfo.label}`
+                            : isQuizTile
+                            ? `${num} - ${quizTileLabel}`
+                            : String(num)
+                        }
+                        className={`relative rounded-md border p-1 text-left overflow-hidden flex flex-col justify-between transition-shadow ${
+                          isSpecial ? 'cursor-pointer hover:ring-2 hover:ring-deep-emerald-teal/40' : 'cursor-default'
+                        } ${inspectedTile?.num === num ? 'ring-2 ring-primary' : ''} ${tileBg}`}
                       >
-                        {num}
-                      </span>
-
-                      {isQuizTile && !hasP1 && !hasP2 && (
-                        <span
-                          className="material-symbols-outlined text-[12px] sm:text-[15px] text-[#D97706]"
-                          style={{ fontVariationSettings: "'FILL' 1" }}
-                          aria-hidden="true"
-                        >
-                          star
-                        </span>
-                      )}
-
-                      {isStart && !hasP1 && !hasP2 && (
-                        <span className="hidden sm:block font-tamil text-[7px] font-bold text-primary leading-none truncate max-w-full">
-                          ஆரம்பம்
-                        </span>
-                      )}
-
-                      {isFinish && !hasP1 && !hasP2 && (
-                        <span
-                          className="material-symbols-outlined text-[13px] sm:text-[16px] text-on-secondary"
-                          style={{ fontVariationSettings: "'FILL' 1" }}
-                          aria-hidden="true"
-                        >
-                          emoji_events
-                        </span>
-                      )}
-
-                      {/* Player Tokens */}
-                      {(hasP1 || hasP2) && (
-                        <div className="relative z-20 flex items-center justify-center gap-0.5 my-auto">
-                          {hasP1 && (
+                        {/* Foreground Layer (z-20 above z-10 SVG lines) */}
+                        <div className="relative z-20 w-full h-full flex flex-col justify-between gap-0.5">
+                          {/* Top Corner: Tile Number + Destination / Star Indicator */}
+                          <div className="w-full flex items-start justify-between gap-0.5">
                             <span
-                              title="வீரர் 1"
-                              className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#0D9488] text-white border-2 border-white shadow-sm flex items-center justify-center text-[7px] sm:text-[10px] font-extrabold"
+                              className={`font-label font-extrabold leading-none text-[10px] ${
+                                isFinish
+                                  ? 'text-on-secondary'
+                                  : isLadderStart
+                                  ? 'text-emerald-900'
+                                  : isSnakeHead
+                                  ? 'text-rose-900'
+                                  : isQuizTile
+                                  ? 'text-amber-900'
+                                  : 'text-on-surface-variant'
+                              }`}
                             >
-                              {playerCount === 2 ? '1' : '★'}
+                              {num}
+                            </span>
+
+                            {isLadderStart && (
+                              <span className="font-tamil text-[7.5px] font-bold text-emerald-800 bg-emerald-200/80 px-1 rounded leading-tight shrink-0">
+                                ▲ {ladderInfo.to}-க்கு
+                              </span>
+                            )}
+
+                            {isSnakeHead && (
+                              <span className="font-tamil text-[7.5px] font-bold text-rose-800 bg-rose-200/80 px-1 rounded leading-tight shrink-0">
+                                ▼ {snakeInfo.to}-க்கு
+                              </span>
+                            )}
+
+                            {isQuizTile && (
+                              <span
+                                className="material-symbols-outlined text-[13px] text-amber-500 shrink-0"
+                                style={{ fontVariationSettings: "'FILL' 1" }}
+                                aria-hidden="true"
+                              >
+                                star
+                              </span>
+                            )}
+
+                            {isFinish && (
+                              <span
+                                className="material-symbols-outlined text-[14px] text-on-secondary shrink-0"
+                                style={{ fontVariationSettings: "'FILL' 1" }}
+                                aria-hidden="true"
+                              >
+                                emoji_events
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Exact Tamil Wording Inside Square */}
+                          {isStart && (
+                            <span className="font-tamil text-[8px] font-bold text-emerald-950 leading-[1.15] line-clamp-3">
+                              {activeBoard.startLabel}
                             </span>
                           )}
-                          {hasP2 && (
-                            <span
-                              title="வீரர் 2"
-                              className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#F59E0B] text-[#2A1700] border-2 border-white shadow-sm flex items-center justify-center text-[7px] sm:text-[10px] font-extrabold"
-                            >
-                              2
+
+                          {isFinish && (
+                            <span className="font-tamil text-[8px] font-bold text-on-secondary leading-[1.15] line-clamp-3">
+                              {activeBoard.finishLabel}
+                            </span>
+                          )}
+
+                          {isLadderStart && (
+                            <span className="font-tamil text-[8px] font-bold text-emerald-950 leading-[1.15] line-clamp-3">
+                              {ladderInfo.label}
+                            </span>
+                          )}
+
+                          {isSnakeHead && (
+                            <span className="font-tamil text-[8px] font-bold text-rose-950 leading-[1.15] line-clamp-3">
+                              {snakeInfo.label}
+                            </span>
+                          )}
+
+                          {isQuizTile && (
+                            <span className="font-tamil text-[8.5px] font-bold text-amber-950 leading-[1.15] text-center my-auto">
+                              {quizTileLabel}
                             </span>
                           )}
                         </div>
-                      )}
-                    </div>
-                  );
-                })}
+
+                        {/* Player Tokens Overlay (z-30) */}
+                        {(hasP1 || hasP2) && (
+                          <div className="absolute bottom-1 right-1 z-30 flex items-center justify-center gap-0.5">
+                            {hasP1 && (
+                              <span
+                                title="வீரர் 1"
+                                className="w-5 h-5 rounded-full bg-[#0D9488] text-white border-2 border-white shadow-md flex items-center justify-center text-[10px] font-extrabold"
+                              >
+                                {playerCount === 2 ? '1' : '★'}
+                              </span>
+                            )}
+                            {hasP2 && (
+                              <span
+                                title="வீரர் 2"
+                                className="w-5 h-5 rounded-full bg-[#F59E0B] text-[#2A1700] border-2 border-white shadow-md flex items-center justify-center text-[10px] font-extrabold"
+                              >
+                                2
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
+            {/* Tile Inspector Mini-Card (Tap any special square) */}
+            {inspectedTile && (
+              <div
+                className={`mt-gutter-sm rounded-lg border px-gutter-md py-gutter-sm flex items-center justify-between gap-2 ${
+                  inspectedTile.kind === 'ladder' || inspectedTile.kind === 'start'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                    : inspectedTile.kind === 'snake'
+                    ? 'bg-rose-50 border-rose-300 text-rose-950'
+                    : 'bg-amber-50 border-amber-300 text-amber-950'
+                }`}
+              >
+                <div className="flex flex-wrap items-center gap-2 font-tamil text-[13px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-white/80 text-[12px]">
+                    கட்டம் {inspectedTile.num}
+                  </span>
+                  <span>{inspectedTile.title}</span>
+                  {inspectedTile.targetText && (
+                    <span className="px-2 py-0.5 rounded-full bg-white/90 text-[12px]">
+                      {inspectedTile.targetText}
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setInspectedTile(null)}
+                  aria-label="மூடு"
+                  className="w-6 h-6 rounded-full bg-white/70 hover:bg-white flex items-center justify-center text-on-surface-variant cursor-pointer shrink-0"
+                >
+                  <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                    close
+                  </span>
+                </button>
+              </div>
+            )}
+
             {/* Compact Board Legend */}
             <div className="mt-gutter-sm flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] sm:text-[12px] font-tamil text-on-surface-variant">
-              <span>1: பிஸ்மில்லாஹ் (ஆரம்பம்)</span>
+              <span>1: {activeBoard.startLabel}</span>
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#0D9488] inline-block" /> ஏணி (நற்செயல்)
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185] inline-block" /> நினைவூட்டல் (தவ்பா)
               </span>
-              <span>100: ஜன்னத்துல் ஃபிர்தௌஸ்</span>
+              <span>100: {activeBoard.finishLabel}</span>
             </div>
           </div>
         </div>
 
         {/* Right Column: Player Positions + Turn Action Panel */}
-        <div className="lg:col-span-5 w-full flex flex-col gap-gutter-md">
+        <div className="lg:col-span-4 w-full flex flex-col gap-gutter-md">
           {/* Player Cards */}
           <div className={`grid ${playerCount === 2 ? 'grid-cols-2' : 'grid-cols-1'} gap-gutter-sm`}>
             <div
@@ -1121,7 +1282,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
                   </span>
                 </div>
                 <h3 className="font-tamil text-[22px] font-bold text-on-surface">
-                  அல்ஹம்துலில்லாஹ்! ஜன்னத்துல் ஃபிர்தௌஸ் (வெற்றி)!
+                  {activeBoard.finishLabel}!
                 </h3>
                 <p className="font-tamil text-[15px] text-primary font-semibold">
                   {playerCount === 2 ? `வீரர் ${winnerIndex + 1} வெற்றி பெற்று ` : 'நீங்கள் '}
@@ -1129,7 +1290,7 @@ export default function IslamicPathBoardGame({ onRoundComplete, onResetModal }) 
                 </p>
                 <button
                   type="button"
-                  onClick={() => resetGame(playerCount)}
+                  onClick={() => resetGame(playerCount, activeBoardId)}
                   className="inline-flex items-center justify-center gap-1.5 bg-secondary text-on-secondary font-tamil text-[16px] font-bold px-gutter-xl py-gutter-sm rounded-full shadow-[0_5px_0_#CA8100] hover:brightness-105 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
