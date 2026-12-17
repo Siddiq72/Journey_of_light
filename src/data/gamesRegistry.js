@@ -1,3 +1,4 @@
+import GoodDeedsWheelGame, { GoodDeedsWheelThumbnail } from '../games/GoodDeedsWheelGame';
 import IslamicJourneyMapGame, { JourneyMapThumbnail } from '../games/IslamicJourneyMapGame';
 import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGame';
 import TamilMatchingGame, { MatchingGameThumbnail } from '../games/TamilMatchingGame';
@@ -78,5 +79,19 @@ export const gamesRegistry = [
     icon: 'map',
     thumbnailComponent: JourneyMapThumbnail,
     component: IslamicJourneyMapGame,
+  },
+  {
+    id: 'good-deeds-wheel',
+    title: 'நன்மை சக்கரம்',
+    subtitle: 'Good Deeds Wheel',
+    description:
+      '10 அழகிய நற்செயல்களைக் கொண்ட சக்கரத்தைச் சுழற்றி தினமும் ஒரு நற்செயல் செய்து நட்சத்திரம் பெறுங்கள்!',
+    ageGroup: '4-6',
+    category: 'Daily Habits',
+    ageGroups: ['ages-4-6'],
+    categories: ['daily-habits'],
+    icon: 'volunteer_activism',
+    thumbnailComponent: GoodDeedsWheelThumbnail,
+    component: GoodDeedsWheelGame,
   },
 ];
