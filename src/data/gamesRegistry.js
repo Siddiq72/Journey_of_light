@@ -1,3 +1,4 @@
+import ArabicConnectColorGame, { ArabicConnectThumbnail } from '../games/ArabicConnectColorGame';
 import GoodDeedsWheelGame, { GoodDeedsWheelThumbnail } from '../games/GoodDeedsWheelGame';
 import IslamicJourneyMapGame, { JourneyMapThumbnail } from '../games/IslamicJourneyMapGame';
 import IslamicPathBoardGame, { PathBoardThumbnail } from '../games/IslamicPathBoardGame';
@@ -108,5 +109,19 @@ export const gamesRegistry = [
     icon: 'route',
     thumbnailComponent: PathBoardThumbnail,
     component: IslamicPathBoardGame,
+  },
+  {
+    id: 'arabic-connect-color',
+    title: 'அரபி எழுத்துக்களை இணைத்து வண்ணம் தீட்டுவோம்',
+    subtitle: 'Arabic Connect-the-Dots & Coloring',
+    description:
+      'ا முதல் ي வரையிலான 28 அரபி எழுத்துக்களை வரிசையாக இணைத்துப் பிறை மற்றும் நட்சத்திரத்திற்கு வண்ணம் தீட்டுங்கள்!',
+    ageGroup: '4-6',
+    category: 'Arabic',
+    ageGroups: ['ages-4-6'],
+    categories: ['quran-duas'],
+    icon: 'draw',
+    thumbnailComponent: ArabicConnectThumbnail,
+    component: ArabicConnectColorGame,
   },
 ];
