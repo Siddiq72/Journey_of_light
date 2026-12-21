@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import Ambient3DDecor from '../components/Ambient3DDecor';
 import GameCard from '../components/GameCard';
 import Header from '../components/Header';
 import LanternIllustration from '../components/LanternIllustration';
@@ -6,6 +7,22 @@ import ParentGateModal from '../components/ParentGateModal';
 import { gamesRegistry } from '../data/gamesRegistry';
 import { useAudio } from '../hooks/useAudio';
 import { useTranslation } from '../hooks/useTranslation';
+
+const InteractiveLantern3D = lazy(() => import('../components/InteractiveLantern3D'));
+
+function HeroLanternPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      className="w-full h-[220px] sm:h-[260px] rounded-xl bg-white/10 border border-white/15 flex items-center justify-center animate-pulse"
+    >
+      <svg viewBox="0 0 64 96" className="w-12 h-16 opacity-80">
+        <path d="M 20 34 C 20 26, 26 22, 32 20 C 38 22, 44 26, 44 34 Z" fill="#FDE68A" />
+        <polygon points="18,38 46,38 49,68 15,68" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="2" />
+      </svg>
+    </div>
+  );
+}
 
 const FILTER_KEYS = [
   'all',
@@ -90,49 +107,31 @@ export default function HomeHub() {
         {/* 2. Compact Welcome Banner */}
         <section
           aria-label={t('home.bannerAria')}
-          className="relative overflow-hidden rounded-xl bg-primary text-on-primary px-gutter-xl py-gutter-lg shadow-[0_12px_32px_-8px_rgba(13,148,136,0.28)] flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md"
+          className="relative overflow-hidden rounded-xl bg-primary text-on-primary px-gutter-xl py-gutter-lg shadow-[0_12px_32px_-8px_rgba(13,148,136,0.28)] flex flex-col md:flex-row items-center justify-between gap-gutter-md"
         >
-          {/* Subtle Islamic Geometric Star Patterns */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <svg className="absolute -right-8 -top-10 w-52 h-52 text-on-primary/10" viewBox="0 0 100 100" fill="none">
-              <rect x="22" y="22" width="56" height="56" rx="4" stroke="currentColor" strokeWidth="1.5" />
-              <rect
-                x="22"
-                y="22"
-                width="56"
-                height="56"
-                rx="4"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                transform="rotate(45 50 50)"
-              />
-              <circle cx="50" cy="50" r="14" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-            <svg className="hidden md:block absolute left-1/3 -bottom-14 w-36 h-36 text-warm-gold/20" viewBox="0 0 100 100" fill="none">
-              <rect x="24" y="24" width="52" height="52" rx="4" stroke="currentColor" strokeWidth="1.5" />
-              <rect
-                x="24"
-                y="24"
-                width="52"
-                height="52"
-                rx="4"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                transform="rotate(45 50 50)"
-              />
-            </svg>
-          </div>
+          {/* Floating 3D-Style Ambient Elements */}
+          <Ambient3DDecor variant="hero" />
 
-          <div className="relative z-10 flex flex-col gap-gutter-xs">
-            <span dir="rtl" lang="ar" className="font-arabic text-headline-md text-secondary-container leading-normal">
+          <div className="relative z-10 flex-1 flex flex-col items-center text-center md:items-start md:text-left gap-2">
+            <span
+              dir="rtl"
+              lang="ar"
+              className="font-arabic text-3xl sm:text-4xl font-semibold leading-relaxed text-amber-200"
+            >
               {t('home.bannerArabic')}
             </span>
             <h1
-              className="font-headline text-display-lg-mobile md:text-headline-lg text-on-primary text-balance"
+              className="font-headline text-xl sm:text-2xl font-bold text-white text-balance"
               data-design-text-token="headline-lg"
             >
               {t('home.bannerHeading')}
             </h1>
+          </div>
+
+          <div className="relative z-10 w-full md:w-[300px] lg:w-[340px] shrink-0">
+            <Suspense fallback={<HeroLanternPlaceholder />}>
+              <InteractiveLantern3D className="!h-[220px] sm:!h-[260px]" />
+            </Suspense>
           </div>
         </section>
 

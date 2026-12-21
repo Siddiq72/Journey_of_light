@@ -6,6 +6,7 @@ import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGam
 import TamilMatchingGame, { MatchingGameThumbnail } from '../games/TamilMatchingGame';
 import TamilQuizGame, { TamilQuizThumbnail } from '../games/TamilQuizGame';
 import TamilTrumpCardsGame, { TrumpCardsThumbnail } from '../games/TamilTrumpCardsGame';
+import TamilWordGames, { TamilWordGamesThumbnail } from '../games/TamilWordGames';
 
 /**
  * Modular registry for educational mini-games.
@@ -123,5 +124,19 @@ export const gamesRegistry = [
     icon: 'draw',
     thumbnailComponent: ArabicConnectThumbnail,
     component: ArabicConnectColorGame,
+  },
+  {
+    id: 'tamil-word-games',
+    title: 'தமிழ் வார்த்தை விளையாட்டுகள்',
+    subtitle: 'Word Search & Word Scramble',
+    description:
+      '8×8 தமிழ் வார்த்தை தேடல் மற்றும் கலைந்த எழுத்துக்களை வரிசைப்படுத்தும் இரு சுவாரசியமான தமிழ் சொல் விளையாட்டுகள்!',
+    ageGroup: '7-9',
+    category: 'Quran & Duas',
+    ageGroups: ['ages-7-9'],
+    categories: ['quran-duas', 'daily-habits'],
+    icon: 'spellcheck',
+    thumbnailComponent: TamilWordGamesThumbnail,
+    component: TamilWordGames,
   },
 ];

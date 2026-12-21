@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import Ambient3DDecor from '../components/Ambient3DDecor';
 import { useAppState } from '../context/AppContext';
 import {
   ARABIC_LETTERS,
@@ -8,6 +9,8 @@ import {
   MOSQUE_REGIONS,
 } from '../data/arabicConnectColorData';
 import { useAudio } from '../hooks/useAudio';
+
+const InteractiveLantern3D = lazy(() => import('../components/InteractiveLantern3D'));
 
 const INITIAL_REGION_COLORS = {
   sky: '#FFFDF7',
@@ -61,6 +64,7 @@ export default function ArabicConnectColorGame({ onResetModal }) {
   // Stage 2 Coloring State
   const [activeBrush, setActiveBrush] = useState(COLOR_PALETTE[0].hex);
   const [regionColors, setRegionColors] = useState(INITIAL_REGION_COLORS);
+  const [show3DView, setShow3DView] = useState(false);
 
   const wrongTimerRef = useRef(null);
   const hintTimerRef = useRef(null);
@@ -93,6 +97,7 @@ export default function ArabicConnectColorGame({ onResetModal }) {
     setHintActive(false);
     setWrongLetterId(null);
     setRegionColors(INITIAL_REGION_COLORS);
+    setShow3DView(false);
     setFeedback('அலிஃப் (ا) எழுத்திலிருந்து தொடங்கி வரிசையாக 28 எழுத்துக்களைத் தேர்ந்தெடுங்கள்!');
   };
 
@@ -491,6 +496,25 @@ export default function ArabicConnectColorGame({ onResetModal }) {
 
               <button
                 type="button"
+                onClick={() => {
+                  playSfx('tap');
+                  setShow3DView((prev) => !prev);
+                }}
+                aria-pressed={show3DView}
+                className={`inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full font-tamil text-[14px] font-bold border transition-colors cursor-pointer ${
+                  show3DView
+                    ? 'bg-primary text-on-primary border-[#005049]'
+                    : 'bg-primary-container/60 hover:bg-primary-container text-on-primary-container border-outline-variant'
+                }`}
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  view_in_ar
+                </span>
+                <span>3D விளக்குப் பார்வை</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={handleResetGame}
                 className="inline-flex items-center gap-1.5 px-gutter-xl py-gutter-sm rounded-full bg-secondary text-on-secondary font-tamil text-[14px] font-bold shadow-[0_4px_0_#CA8100] hover:brightness-105 cursor-pointer"
               >
@@ -500,6 +524,23 @@ export default function ArabicConnectColorGame({ onResetModal }) {
                 <span>மீண்டும் விளையாடு</span>
               </button>
             </div>
+
+            {show3DView && (
+              <div className="relative w-full max-w-[440px] rounded-xl overflow-hidden bg-primary p-gutter-md shadow-[0_12px_32px_-8px_rgba(13,148,136,0.3)]">
+                <Ambient3DDecor variant="celebration" />
+                <div className="relative z-10">
+                  <Suspense
+                    fallback={
+                      <div className="w-full h-[260px] sm:h-[320px] rounded-xl bg-white/10 flex items-center justify-center text-white font-tamil text-sm">
+                        3D விளக்கு ஏற்றப்படுகிறது...
+                      </div>
+                    }
+                  >
+                    <InteractiveLantern3D />
+                  </Suspense>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

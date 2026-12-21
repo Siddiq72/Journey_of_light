@@ -24,7 +24,7 @@ export default function GameWrapper({
   const starLabel = stars === 1 ? t('header.starsSingle') : t('header.starsPlural');
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-surface">
+    <div className="min-h-screen w-full flex flex-col bg-transparent">
       {/* Shared Game Top Bar */}
       <header className="w-full bg-surface-container/90 border-b border-outline-variant sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">

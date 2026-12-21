@@ -118,7 +118,7 @@ export default function BismillahSplash() {
     <main
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`relative min-h-screen w-full overflow-hidden bg-surface flex flex-col items-center justify-center px-gutter-lg py-gutter-xl select-none transition-opacity duration-500 ease-out ${
+      className={`relative min-h-screen w-full overflow-hidden bg-transparent flex flex-col items-center justify-center px-gutter-lg py-gutter-xl select-none transition-opacity duration-500 ease-out ${
         fadingOut ? 'opacity-0' : 'opacity-100'
       }`}
     >
