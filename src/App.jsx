@@ -5,7 +5,7 @@ import GamePlayer from './pages/GamePlayer';
 import HomeHub from './pages/HomeHub';
 import Welcome from './pages/Welcome';
 
-const APP_BG_VIDEO = '/videos/bg-2.mp4';
+const APP_BG_VIDEO = '/videos/bg-3.mp4';
 
 export default function App() {
   return (
