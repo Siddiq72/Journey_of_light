@@ -2,7 +2,11 @@ import ArabicConnectColorGame, { ArabicConnectThumbnail } from '../games/ArabicC
 import GoodDeedsWheelGame, { GoodDeedsWheelThumbnail } from '../games/GoodDeedsWheelGame';
 import IslamicJourneyMapGame, { JourneyMapThumbnail } from '../games/IslamicJourneyMapGame';
 import IslamicPathBoardGame, { PathBoardThumbnail } from '../games/IslamicPathBoardGame';
+import IslamicRiddlesGame, { IslamicRiddlesThumbnail } from '../games/IslamicRiddlesGame';
+import MosqueColoringGame, { MosqueColoringThumbnail } from '../games/MosqueColoringGame';
+import MosqueJigsawGame, { MosqueJigsawThumbnail } from '../games/MosqueJigsawGame';
 import SpinWheelQuizGame, { SpinWheelThumbnail } from '../games/SpinWheelQuizGame';
+import SpotDifferenceGame, { SpotDifferenceThumbnail } from '../games/SpotDifferenceGame';
 import TamilMatchingGame, { MatchingGameThumbnail } from '../games/TamilMatchingGame';
 import TamilQuizGame, { TamilQuizThumbnail } from '../games/TamilQuizGame';
 import TamilTrumpCardsGame, { TrumpCardsThumbnail } from '../games/TamilTrumpCardsGame';
@@ -138,5 +142,61 @@ export const gamesRegistry = [
     icon: 'spellcheck',
     thumbnailComponent: TamilWordGamesThumbnail,
     component: TamilWordGames,
+  },
+  {
+    id: 'islamic-riddles-puzzles',
+    title: 'இஸ்லாமியப் புதிர் & விடுகதை விளையாட்டு',
+    subtitle: 'Islamic Riddles, Picture Combos & Number Puzzles',
+    description:
+      'பட விடுகதைகள், பட இணைப்பு மற்றும் எண் புதிர்கள் அடங்கிய 60 மதிப்பெண் தமிழ் சிந்தனை விளையாட்டு!',
+    ageGroup: '7-9',
+    category: 'Prophets & Seerah',
+    ageGroups: ['ages-7-9'],
+    categories: ['prophets-seerah'],
+    icon: 'psychology',
+    thumbnailComponent: IslamicRiddlesThumbnail,
+    component: IslamicRiddlesGame,
+  },
+  {
+    id: 'mosque-jigsaw-puzzle',
+    title: 'பள்ளிவாசல் புதிர்',
+    subtitle: 'Mosque Jigsaw Puzzle',
+    description:
+      '3×3 பள்ளிவாசல் படத் துண்டுகளைச் சரியாகப் பொருத்தி முழுமையான அழகிய பள்ளிவாசலை உருவாக்குங்கள்!',
+    ageGroup: '4-6',
+    category: 'Daily Habits',
+    ageGroups: ['ages-4-6'],
+    categories: ['daily-habits'],
+    icon: 'extension',
+    thumbnailComponent: MosqueJigsawThumbnail,
+    component: MosqueJigsawGame,
+  },
+  {
+    id: 'mosque-coloring-book',
+    title: 'பள்ளிவாசல் வண்ணம் தீட்டுவோம்',
+    subtitle: 'Mosque Coloring Book',
+    description:
+      'பள்ளிவாசலின் குவிமாடம், மினாராக்கள், பிறை மற்றும் தோட்டத்திற்குப் பிடித்த வண்ணங்களைத் தீட்டிச் சேமியுங்கள்!',
+    ageGroup: '4-6',
+    category: 'Daily Habits',
+    ageGroups: ['ages-4-6'],
+    categories: ['daily-habits'],
+    icon: 'palette',
+    thumbnailComponent: MosqueColoringThumbnail,
+    component: MosqueColoringGame,
+  },
+  {
+    id: 'spot-the-difference',
+    title: 'படத்தில் வித்தியாசம் கண்டுபிடி',
+    subtitle: 'Spot the Difference (7 Clues)',
+    description:
+      'பள்ளிவாசலின் இரு படங்களுக்கும் இடையே மறைந்திருக்கும் 7 வித்தியாசங்களைக் கூர்ந்து பார்த்துக் கண்டுபிடியுங்கள்!',
+    ageGroup: '4-6',
+    category: 'Daily Habits',
+    ageGroups: ['ages-4-6'],
+    categories: ['daily-habits'],
+    icon: 'search',
+    thumbnailComponent: SpotDifferenceThumbnail,
+    component: SpotDifferenceGame,
   },
 ];
